@@ -8,7 +8,7 @@ pythonpath = ["src"]
 addopts = "-ra --strict-markers --strict-config -p no:dash"
 markers = [
     "req(id): requirement this test verifies, e.g. REQ-07",
-    "amazon: hits amazon.com; run one at a time, never in CI",
+    "functional: hits automationexercise.com; run one at a time, never in CI",
 ]
 xfail_strict = true
 
