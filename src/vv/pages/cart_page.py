@@ -73,5 +73,9 @@ class CartPage(BasePage):
         """Logged in: loads /checkout. Guest: opens the register / login modal instead."""
         self.clickable(self.PROCEED).click()
 
+    def checkout(self) -> None:
+        """Logged in only: Proceed To Checkout and wait for /checkout to load."""
+        self.click_and_wait_for_navigation(self.PROCEED)
+
     def guest_modal_text(self) -> str:
         return self.find(self.GUEST_MODAL_TEXT).text.strip()

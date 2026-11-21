@@ -7,12 +7,14 @@ from __future__ import annotations
 
 import re
 from collections.abc import Generator, Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
 from selenium.webdriver.remote.webdriver import WebDriver
 
 from vv import config
+from vv.pages.flows import PlacedOrder, place_order
 from vv.pages.login_page import LoginPage
 from vv.utils.account_api import (
     SiteUnavailableError,
@@ -21,6 +23,7 @@ from vv.utils.account_api import (
     delete_account,
     new_test_user,
 )
+from vv.utils.driver_factory import set_download_dir
 from vv.utils.log import get_logger
 from vv.utils.page_timer import read_timing
 from vv.utils.timing_log import RecordTiming, append_timing, new_run_id
@@ -50,12 +53,37 @@ def user() -> Iterator[TestUser]:
 
 
 @pytest.fixture
+def ui_user() -> Iterator[TestUser]:
+    """New user data for a test that registers through the UI; deleted via the API after."""
+    u = new_test_user()
+    yield u
+    try:
+        delete_account(u)
+    except Exception:  # the test may have failed before the account existed
+        log.info("no account to delete for %s", u.email)
+
+
+@pytest.fixture
 def logged_in(driver: WebDriver, user: TestUser) -> TestUser:
     """``user`` logged in through the login form; the browser ends on the home page."""
     page = LoginPage(driver).open()
     page.login(user.email, user.password)
     page.wait_logged_in_name()
     return user
+
+
+@pytest.fixture
+def placed_order(driver: WebDriver, logged_in: TestUser) -> PlacedOrder:
+    """Logged-in user who ordered product 1 (Blue Top) with the test card; on /payment_done."""
+    return place_order(driver, 1)
+
+
+@pytest.fixture
+def download_dir(driver: WebDriver, tmp_path: Path) -> Path:
+    """An empty folder that receives this test's browser downloads."""
+    path = tmp_path / "downloads"
+    set_download_dir(driver, path)
+    return path
 
 
 @pytest.fixture

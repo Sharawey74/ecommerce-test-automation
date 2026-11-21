@@ -6,6 +6,8 @@ Chrome; it plays the role of the brief's WebDriverManager.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.ui import WebDriverWait
@@ -41,6 +43,27 @@ def make_driver(headless: bool = False) -> WebDriver:
     driver.execute_cdp_cmd("Network.enable", {})
     driver.execute_cdp_cmd("Network.setBlockedURLs", {"urls": list(config.AD_URL_PATTERNS)})
     return driver
+
+
+def set_download_dir(driver: WebDriver, path: Path) -> None:
+    """Send this browser's downloads to ``path`` (one folder per test keeps them apart)."""
+    path.mkdir(parents=True, exist_ok=True)
+    driver.execute_cdp_cmd(
+        "Browser.setDownloadBehavior", {"behavior": "allow", "downloadPath": str(path)}
+    )
+
+
+def wait_for_download(driver: WebDriver, folder: Path, timeout_s: float = 20.0) -> Path:
+    """Wait until ``folder`` holds a finished download (no .crdownload) and return it."""
+
+    def _finished(_: WebDriver) -> Path | bool:
+        files = [f for f in folder.glob("*") if f.suffix != ".crdownload"]
+        return files[0] if files else False
+
+    found = WebDriverWait(driver, timeout_s).until(_finished, f"no download in {folder}")
+    if not isinstance(found, Path):
+        raise TypeError(f"expected a path, got {found!r}")
+    return found
 
 
 def wait(driver: WebDriver, timeout_s: float = config.EXPLICIT_WAIT_S) -> WebDriverWait[WebDriver]:
