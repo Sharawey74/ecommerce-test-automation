@@ -1,4 +1,4 @@
-"""Framework self-test: Chrome, ChromeDriver and the page timer work without Amazon."""
+"""Framework self-test: Chrome, ChromeDriver and the page timer work without the site under test."""
 
 from __future__ import annotations
 

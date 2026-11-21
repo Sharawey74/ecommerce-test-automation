@@ -1,4 +1,4 @@
-"""Fixtures shared by every test. Amazon-specific fixtures live in tests/amazon/conftest.py."""
+"""Fixtures shared by every test. Site fixtures live in tests/functional/conftest.py."""
 
 from __future__ import annotations
 
