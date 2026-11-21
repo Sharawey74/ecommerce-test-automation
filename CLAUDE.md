@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 V&V course project. Selenium 4 + pytest functional tests on **Amazon** (25 TCs, one browser, no login) and
-JMeter load / login-load / stress tests on **Gatling's demo shop** (ecomm.gatling.io + api-ecomm.gatling.io).
+JMeter load / login-load / stress tests on **Grafana QuickPizza** (quickpizza.grafana.com), a public app Grafana
+provides for small-scale performance testing.
 The deliverable is a PDF report in the sample's structure with the source code attached.
 
 ## Read first
@@ -45,8 +46,8 @@ Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Pytho
 - Amazon: never run tests in parallel, in CI, or in a loop; never log in, check out or order;
   never evade blocking (no VPN rotation, no undetected drivers, no CAPTCHA solving). A CAPTCHA is a **skip**.
 - TS5 sign-in tests use only an empty, malformed or invented email; never a real account or a password.
-- All multi-user load goes to the Gatling demo shop only, with think time, at most 100 threads.
-  No public demo permits 1,000 users; anything above 100 needs a self-hosted target.
+- All multi-user load goes to QuickPizza only: 1–3 s think time, at most 200 threads, every plan capped at
+  100 req/s. No public site permits 1,000 users; anything above 200 needs a self-hosted QuickPizza in Docker.
 - Aim for 5–7 genuine failures of 25 by choosing tests where the site really deviates; never bend an oracle.
 - A test fails only when the site breaks its requirement. No `time.sleep`, no reruns, no order-dependent tests.
 - Page-load timing is recorded, never asserted inside a functional test.
