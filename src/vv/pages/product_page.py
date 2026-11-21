@@ -4,9 +4,12 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
 from vv.pages.base_page import BasePage, Locator, parse_price
+from vv.utils.driver_factory import wait
 
 
 class ProductPage(BasePage):
@@ -54,6 +57,18 @@ class ProductPage(BasePage):
         """Click "Add to cart" (AJAX) and return the modal's text once it shows."""
         self.clickable(self.ADD_TO_CART).click()
         return self.find(self.MODAL_TEXT).text.strip()
+
+    def try_add_to_cart(self, timeout_s: float = 5.0) -> str | None:
+        """Click "Add to cart"; the modal's text, or None when no modal shows in time."""
+        self.clickable(self.ADD_TO_CART).click()
+        try:
+            return (
+                wait(self.driver, timeout_s)
+                .until(EC.visibility_of_element_located(self.MODAL_TEXT))
+                .text.strip()
+            )
+        except TimeoutException:
+            return None
 
     def continue_shopping(self) -> None:
         """Close the modal and wait until it is gone."""
