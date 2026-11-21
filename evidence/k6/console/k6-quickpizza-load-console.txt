@@ -1,0 +1,50 @@
+
+         /\      Grafana   /‾‾/
+    /\  /  \     |\  __   /  /
+   /  \/    \    | |/ /  /   ‾‾\
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/
+
+     execution: local
+        script: k6/quickpizza-load.js
+ web dashboard: http://127.0.0.1:5665
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 8m30s max duration (incl. graceful stop):
+              * main: Up to 500 looping VUs for 8m0s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+time="2026-11-21T22:56:19+02:00" level=info msg="quickpizza load against https://quickpizza.grafana.com: approved: Grafana FAQ reply 2026-11-21" source=console
+
+     █ QuickPizza browse
+
+       ✓ GET / status 200
+       ✓ GET / body has QuickPizza
+       ✓ config status 200
+       ✓ config body has faro_app_name
+       ✓ quotes status 200
+       ✓ quotes body has "quotes"
+       ✓ tools status 200
+       ✓ tools body has "tools"
+       ✓ pizza status 200
+       ✓ pizza body has "pizza"
+
+   ✓ checks.........................: 100.00% ✓ 88800     ✗ 0
+     data_received..................: 61 MB   125 kB/s
+     data_sent......................: 13 MB   26 kB/s
+     group_duration.................: avg=22.41s   min=7.54s    med=24.22s   max=47.15s   p(90)=26.59s   p(95)=27.36s
+     http_req_blocked...............: avg=111.93ms min=0s       med=0s       max=20.27s   p(90)=0s       p(95)=0s
+     http_req_connecting............: avg=107.43ms min=0s       med=0s       max=19.79s   p(90)=0s       p(95)=0s
+   ✓ http_req_duration..............: avg=241.34ms min=179.4ms  med=219.56ms max=1.15s    p(90)=314.21ms p(95)=343.77ms
+       { expected_response:true }...: avg=241.34ms min=179.4ms  med=219.56ms max=1.15s    p(90)=314.21ms p(95)=343.77ms
+   ✓ http_req_failed................: 0.00%   ✓ 0         ✗ 44400
+     http_req_receiving.............: avg=7.82ms   min=0s       med=0s       max=523.68ms p(90)=8.45ms   p(95)=61.55ms
+     http_req_sending...............: avg=244.21µs min=0s       med=309.09µs max=70.34ms  p(90)=545.69µs p(95)=632µs
+     http_req_tls_handshaking.......: avg=4.49ms   min=0s       med=0s       max=3.34s    p(90)=0s       p(95)=0s
+     http_req_waiting...............: avg=233.27ms min=175.32ms med=215.89ms max=1.15s    p(90)=300.84ms p(95)=328.35ms
+     http_reqs......................: 44400   90.453163/s
+     iteration_duration.............: avg=22.41s   min=7.54s    med=24.22s   max=47.15s   p(90)=26.59s   p(95)=27.36s
+     iterations.....................: 8880    18.090633/s
+     vus............................: 1       min=1       max=500
+     vus_max........................: 500     min=500     max=500
+running (8m10.9s), 000/500 VUs, 8880 complete and 0 interrupted iterations
+main ✓ [ 100% ] 000/500 VUs  8m0s

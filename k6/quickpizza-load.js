@@ -6,7 +6,7 @@
 
 import { quickpizzaBrowse } from './lib/flows.js';
 import { requireApproval } from './lib/guard.js';
-import { options as buildOptions, loadStages, summary } from './lib/profile.js';
+import { options as buildOptions, loadStages } from './lib/profile.js';
 
 const BASE_URL = (__ENV.BASE_URL || 'https://quickpizza.grafana.com').replace(/\/$/, '');
 const APPROVAL = requireApproval('quickpizza', BASE_URL);
@@ -21,4 +21,3 @@ export default function () {
   quickpizzaBrowse(BASE_URL);
 }
 
-export const handleSummary = summary('quickpizza-load');
