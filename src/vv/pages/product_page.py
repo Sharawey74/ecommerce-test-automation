@@ -1,0 +1,65 @@
+"""/product_details/<id>: category, brand, price, quantity, add to cart and its modal."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from selenium.webdriver.common.by import By
+
+from vv.pages.base_page import BasePage, Locator, parse_price
+
+
+class ProductPage(BasePage):
+    INFO: ClassVar[Locator] = (By.CSS_SELECTOR, ".product-information")
+    NAME: ClassVar[Locator] = (By.CSS_SELECTOR, ".product-information h2")
+    PRICE: ClassVar[Locator] = (By.CSS_SELECTOR, ".product-information span > span")
+    INFO_LINES: ClassVar[Locator] = (By.CSS_SELECTOR, ".product-information p")
+    QUANTITY: ClassVar[Locator] = (By.ID, "quantity")
+    ADD_TO_CART: ClassVar[Locator] = (By.CSS_SELECTOR, ".product-information button.cart")
+
+    MODAL: ClassVar[Locator] = (By.ID, "cartModal")
+    MODAL_TEXT: ClassVar[Locator] = (By.CSS_SELECTOR, "#cartModal .modal-content")
+    MODAL_VIEW_CART: ClassVar[Locator] = (By.CSS_SELECTOR, "#cartModal a[href='/view_cart']")
+    MODAL_CONTINUE: ClassVar[Locator] = (By.CSS_SELECTOR, "#cartModal .close-modal")
+
+    def open_product(self, product_id: int) -> ProductPage:
+        return self.open(f"/product_details/{product_id}")
+
+    def name(self) -> str:
+        return self.find(self.NAME).text.strip()
+
+    def price(self) -> int:
+        return parse_price(self.find(self.PRICE).text)
+
+    def _info_value(self, label: str) -> str:
+        self.find(self.INFO)
+        for line in self.driver.find_elements(*self.INFO_LINES):
+            text = line.text.strip()
+            if text.startswith(label):
+                return text.removeprefix(label).strip()
+        raise ValueError(f"no '{label}' line on {self.path}")
+
+    def category(self) -> str:
+        """E.g. 'Women > Dress'."""
+        return self._info_value("Category:")
+
+    def brand(self) -> str:
+        return self._info_value("Brand:")
+
+    def set_quantity(self, value: str) -> None:
+        """Type any value, valid or not (the field's min=1 is not enforced by the site)."""
+        self.type_into(self.QUANTITY, value)
+
+    def add_to_cart(self) -> str:
+        """Click "Add to cart" (AJAX) and return the modal's text once it shows."""
+        self.clickable(self.ADD_TO_CART).click()
+        return self.find(self.MODAL_TEXT).text.strip()
+
+    def continue_shopping(self) -> None:
+        """Close the modal and wait until it is gone."""
+        self.clickable(self.MODAL_CONTINUE).click()
+        self.wait_invisible(self.MODAL)
+
+    def view_cart(self) -> None:
+        self.clickable(self.MODAL_VIEW_CART)
+        self.click_and_wait_for_navigation(self.MODAL_VIEW_CART)
