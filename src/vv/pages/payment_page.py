@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 
+from vv import config
 from vv.config import TestCard
 from vv.pages.base_page import BasePage, Locator
+from vv.utils.driver_factory import wait
 
 
 class PaymentPage(BasePage):
@@ -39,9 +43,19 @@ class PaymentPage(BasePage):
         """Submit the card form; with valid data leads to /payment_done/<n>."""
         self.click_and_wait_for_navigation(self.PAY)
 
-    def click_pay_without_navigation(self) -> None:
-        """Click Pay where the browser may block the submit (empty required fields)."""
-        self.clickable(self.PAY).click()
+    def try_pay(self, timeout_s: float = 5.0) -> bool:
+        """Click Pay where the form may refuse to submit; True when a new page loaded."""
+        button = self.clickable(self.PAY)
+        button.click()
+        try:
+            wait(self.driver, timeout_s).until(EC.staleness_of(button))
+        except TimeoutException:
+            return False
+        wait(self.driver, config.PAGE_LOAD_TIMEOUT_S).until(
+            lambda d: d.execute_script("return document.readyState") == "complete"
+        )
+        self.guard()
+        return True
 
     def order_placed_text(self) -> str | None:
         """'ORDER PLACED!' heading text, or None when absent. Does not wait."""
