@@ -83,7 +83,8 @@ python -m ruff check . ; python -m ruff format --check . ; python -m mypy src te
 | `tests/functional` | Tests: the 25 test cases, one class per scenario |
 | `tests/unit` | Framework self-tests (no site traffic) |
 | `jmeter/` | JMeter plans (generated) and `data/users.csv` (QuickPizza's public seeded user) |
-| `scripts/` | `run.ps1` (full functional run), `timing_report.py`, `build_jmx.py`, `check_jtl.py` |
+| `k6/` | k6 load and stress scripts for 500 users (QuickPizza, eBay); refuse to run without the owner's written approval (see `k6/README.md`) |
+| `scripts/` | `run.ps1` (full functional run), `k6.ps1` (k6 runner), `timing_report.py`, `build_jmx.py`, `check_jtl.py` |
 | `evidence/` | Final reports, screenshots, timings and JMeter results (index in `evidence/README.md`) |
 | `CLAUDE.md` | Working instructions for this repository |
 
