@@ -51,4 +51,6 @@ Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Pytho
 - Aim for 5–7 genuine failures of 25 by choosing tests where the site really deviates; never bend an oracle.
 - A test fails only when the site breaks its requirement. No `time.sleep`, no reruns, no order-dependent tests.
 - Page-load timing is recorded, never asserted inside a functional test.
+- JMeter: every run from the terminal (`jmeter -n`), never from the GUI. The GUI is for building plans and
+  report screenshots (`evidence/jmeter/screenshots/`), with results shown by loading the CLI `.jtl` into listeners.
 - Commits follow the user's git-workflow skill: Conventional Commits, one change per commit, stage by path, no AI attribution.
