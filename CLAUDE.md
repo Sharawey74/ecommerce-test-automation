@@ -52,6 +52,8 @@ Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Pytho
 - Claude does not type passwords or card numbers into third-party sites itself; the owner runs the suite.
 - All multi-user load goes to QuickPizza only: 1–3 s think time, at most 200 threads, every plan capped at
   100 req/s. No public site permits 1,000 users; anything above 200 needs a self-hosted QuickPizza in Docker.
+- `k6/` scripts (500 users, QuickPizza and eBay) are gated by `APPROVED_TARGET` + `APPROVAL_REF`. Claude runs them
+  against a public site only after the owner says in chat that the site's written approval arrived; local targets are free.
 - Aim for 5–7 genuine failures of 25 by choosing tests where the site really deviates; never bend an oracle.
 - A test fails only when the site breaks its requirement. No `time.sleep`, no reruns, no order-dependent tests.
 - Page-load timing is recorded, never asserted inside a functional test.
