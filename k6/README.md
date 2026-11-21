@@ -1,6 +1,8 @@
 # k6 load and stress scripts (500 virtual users)
 
-**Status: not run.** These scripts send load only to a target whose owner has approved it in writing,
+**Status:** QuickPizza load and stress run 2026-11-21 (both pass). eBay: smoke only, blocked with HTTP 403.
+
+These scripts send load only to a target whose owner has approved it in writing,
 or to a self-hosted copy on this machine. Without that, every script stops in k6's init stage and
 sends **zero requests** (`REFUSED: … needs the owner's written approval`).
 
@@ -47,8 +49,9 @@ docker run --rm -d -p 3333:3333 --name quickpizza ghcr.io/grafana/quickpizza-loc
 .\scripts\k6.ps1 -Script ebay-stress -ApprovedTarget ebay -ApprovalRef "eBay ticket 12345" -MaxRps 50
 ```
 
-`scripts/k6.ps1` clears Avast's `SSLKEYLOGFILE`, and writes `reports/k6-<script>.html` (k6 web
-dashboard), `reports/k6-<script>-summary.json`, `-summary.txt` and `-console.txt`.
+`scripts/k6.ps1` clears Avast's `SSLKEYLOGFILE`, runs k6 directly in the console (k6's own live bar
+and end-of-test summary; piping through `Tee-Object` would garble it), and writes
+`reports/k6-<script>.html` (k6 web dashboard) and `reports/k6-<script>-summary.json`.
 Options: `-PeakVus` (default 500), `-MaxRps` (default 100), `-BaseUrl`, `-Smoke`.
 Fine-tuning with `k6 run -e …`: `RAMP`, `HOLD`, `STEPS` (e.g. `50,100,250,500`), `STEP_HOLD`.
 
