@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-V&V course project. Selenium 4 + pytest functional tests on **Amazon** (25 TCs, one browser, no login) and
+V&V course project. Selenium 4 + pytest functional tests on **Automation Exercise** (automationexercise.com, 25 TCs:
+login, search/filter, cart, checkout, order confirmation, per the course brief) and
 JMeter load / login-load / stress tests on **Grafana QuickPizza** (quickpizza.grafana.com), a public app Grafana
 provides for small-scale performance testing.
 The deliverable is a PDF report in the sample's structure with the source code attached.
@@ -9,7 +10,7 @@ The deliverable is a PDF report in the sample's structure with the source code a
 
 | Need | File |
 | --- | --- |
-| **Final scope**: websites, 18 REQs, 25 TCs, JMeter tests | [docs/test-cases.md](docs/test-cases.md) |
+| **Final scope**: brief map, 20 REQs, 25 TCs, JMeter tests | [docs/test-cases.md](docs/test-cases.md) |
 | Original plan and reasoning | [docs/test-plan.md](docs/test-plan.md) (as submitted, do not edit) |
 | Corrections to that plan | [docs/test-plan-review.md](docs/test-plan-review.md) |
 | What to build next: phases, checklists, done criteria | [PLAN.md](PLAN.md) |
@@ -25,8 +26,8 @@ After finishing a task, tick it in `PLAN.md` and add one dated line to the log i
 ```powershell
 # System Python 3.10, no virtual environment
 python -m pip install -r requirements-dev.txt     # install / update deps
-python -m pytest tests/unit                       # framework self-tests, no Amazon traffic
-python -m pytest tests/amazon -m amazon --html=reports/functional.html --junitxml=reports/junit.xml
+python -m pytest tests/unit                       # framework self-tests, no site traffic
+python -m pytest tests/functional -m functional --html=reports/functional.html --junitxml=reports/junit.xml
 python -m ruff check . ; python -m ruff format . ; python -m mypy src tests
 jmeter -n -t jmeter/<plan>.jmx -l reports/<plan>.jtl -e -o reports/<plan>-html
 python scripts/check_jtl.py reports/<plan>.jtl    # p95 + error-rate verdict (phase 4)
@@ -34,8 +35,8 @@ python scripts/check_jtl.py reports/<plan>.jtl    # p95 + error-rate verdict (ph
 
 ## Layout
 
-`src/vv/core` timing and logging helpers · `src/vv/pages` page objects · `tests/unit` self-tests ·
-`tests/amazon` the 25 TCs (`test_ts1_search.py` … `test_ts5_signin_navigation.py`) · `jmeter/` `.jmx` plans and CSV data ·
+Brief layout: `src/vv/pages` Pages (POM) · `src/vv/utils` Utils (driver, waits, timing, logging, account API) ·
+`tests/functional` Tests, the 25 TCs (`test_ts1_login.py` … `test_ts5_order_confirmation.py`) · `tests/unit` self-tests · `jmeter/` `.jmx` plans and CSV data ·
 `scripts/` run and check scripts · `reports/` generated, ignored · `evidence/` final runs, committed.
 
 Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Python's OpenSSL in Selenium.
@@ -43,9 +44,10 @@ Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Pytho
 
 ## Hard rules (full list in docs/rules.md)
 
-- Amazon: never run tests in parallel, in CI, or in a loop; never log in, check out or order;
-  never evade blocking (no VPN rotation, no undetected drivers, no CAPTCHA solving). A CAPTCHA is a **skip**.
-- TS5 sign-in tests use only an empty, malformed or invented email; never a real account or a password.
+- Functional suite: one test at a time, never in parallel or CI (bursts return HTTP 503). A 5xx is a **skip**.
+- Test accounts are created and deleted per test via the site's API (`vv-<uuid>@example.com`); payment uses only
+  the invented test card in `src/vv/config.py`. Never real personal data. Amazon is out of scope.
+- Claude does not type passwords or card numbers into third-party sites itself; the owner runs the suite.
 - All multi-user load goes to QuickPizza only: 1–3 s think time, at most 200 threads, every plan capped at
   100 req/s. No public site permits 1,000 users; anything above 200 needs a self-hosted QuickPizza in Docker.
 - Aim for 5–7 genuine failures of 25 by choosing tests where the site really deviates; never bend an oracle.
