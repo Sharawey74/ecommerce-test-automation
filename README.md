@@ -4,7 +4,7 @@ Software verification and validation course project.
 
 - **Functional tests:** 5 scenarios × 5 test cases on Amazon's public pages, Selenium 4 + pytest, one browser, no login.
 - **Page load per test case:** read from the browser's Navigation Timing inside the same tests.
-- **Load and stress tests:** Apache JMeter on Gatling's demo shop ([ecomm.gatling.io](https://ecomm.gatling.io)), which allows small proof-of-concept loads.
+- **Load and stress tests:** Apache JMeter on [Grafana QuickPizza](https://quickpizza.grafana.com), a public demo app Grafana provides for small-scale performance testing. Stress test steps up to 200 users, capped at 100 requests/second.
 
 ## Setup
 
