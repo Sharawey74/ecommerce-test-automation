@@ -1,4 +1,4 @@
-"""Fixtures shared by every test. Amazon-specific fixtures live in tests/amazon/conftest.py."""
+"""Fixtures shared by every test. Site fixtures live in tests/functional/conftest.py."""
 
 from __future__ import annotations
 
@@ -11,16 +11,19 @@ from collections.abc import Iterator
 os.environ.pop("SSLKEYLOGFILE", None)
 
 import pytest
-from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
+
+from vv.utils.driver_factory import make_driver
+from vv.utils.log import setup_logging
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    setup_logging()
 
 
 @pytest.fixture
 def driver() -> Iterator[WebDriver]:
-    """A fresh Chrome per test. Selenium Manager downloads the matching ChromeDriver."""
-    opts = webdriver.ChromeOptions()
-    if os.getenv("HEADLESS") == "1":
-        opts.add_argument("--headless=new")
-    d = webdriver.Chrome(options=opts)
+    """A fresh Chrome per test (setup), closed after it (teardown). HEADLESS=1 hides it."""
+    d = make_driver(headless=os.getenv("HEADLESS") == "1")
     yield d
     d.quit()

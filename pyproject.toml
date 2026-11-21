@@ -8,7 +8,7 @@ pythonpath = ["src"]
 addopts = "-ra --strict-markers --strict-config -p no:dash"
 markers = [
     "req(id): requirement this test verifies, e.g. REQ-07",
-    "amazon: hits amazon.com; run one at a time, never in CI",
+    "functional: hits automationexercise.com; run one at a time, never in CI",
 ]
 xfail_strict = true
 
@@ -24,3 +24,4 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "PT", "RUF"]
 python_version = "3.10"
 strict = true
 mypy_path = "src"
+explicit_package_bases = true  # two conftest.py files under tests/
