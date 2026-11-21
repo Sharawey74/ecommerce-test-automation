@@ -1,0 +1,31 @@
+     █ QuickPizza browse
+
+       ✓ GET / status 200
+       ✓ GET / body has QuickPizza
+       ✓ config status 200
+       ✓ config body has faro_app_name
+       ✓ quotes status 200
+       ✓ quotes body has "quotes"
+       ✓ tools status 200
+       ✓ tools body has "tools"
+       ✓ pizza status 200
+       ✓ pizza body has "pizza"
+
+   ✓ checks.........................: 100.00% ✓ 143140    ✗ 0    
+     data_received..................: 97 MB   100 kB/s
+     data_sent......................: 20 MB   21 kB/s
+     group_duration.................: avg=17.03s   min=7.4s     med=15.89s   max=31.38s  p(90)=24.87s   p(95)=25.78s  
+     http_req_blocked...............: avg=4.79ms   min=0s       med=0s       max=1.84s   p(90)=0s       p(95)=0s      
+     http_req_connecting............: avg=1.87ms   min=0s       med=0s       max=1.08s   p(90)=0s       p(95)=0s      
+   ✓ http_req_duration..............: avg=293.54ms min=193.78ms med=238.05ms max=10.96s  p(90)=433.34ms p(95)=517.16ms
+       { expected_response:true }...: avg=293.54ms min=193.78ms med=238.05ms max=10.96s  p(90)=433.34ms p(95)=517.16ms
+   ✓ http_req_failed................: 0.00%   ✓ 0         ✗ 71570
+     http_req_receiving.............: avg=8.1ms    min=0s       med=0s       max=4.71s   p(90)=2.64ms   p(95)=60.36ms 
+     http_req_sending...............: avg=311.6µs  min=0s       med=335.8µs  max=45.42ms p(90)=645.5µs  p(95)=850.51µs
+     http_req_tls_handshaking.......: avg=2.9ms    min=0s       med=0s       max=1.24s   p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=285.12ms min=193.78ms med=230.48ms max=10.96s  p(90)=420.46ms p(95)=496.19ms
+     http_reqs......................: 71570   73.767061/s
+     iteration_duration.............: avg=17.03s   min=7.4s     med=15.89s   max=31.38s  p(90)=24.87s   p(95)=25.78s  
+     iterations.....................: 14314   14.753412/s
+     vus............................: 2       min=1       max=500
+     vus_max........................: 500     min=500     max=500
