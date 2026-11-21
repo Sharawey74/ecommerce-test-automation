@@ -28,7 +28,8 @@ After finishing a task, tick it in `PLAN.md` and add one dated line to the log i
 python -m pip install -r requirements-dev.txt     # install / update deps
 python -m pytest tests/unit                       # framework self-tests, no site traffic
 python -m pytest tests/functional -m functional --html=reports/functional.html --junitxml=reports/junit.xml
-.\scripts\run.ps1                                 # unit tests + full suite + checklist + timing medians
+.\scripts\run.ps1                                 # unit tests + full suite + result tables + timing medians
+.\scripts\run.ps1 -UnitOnly                       # unit self-tests with result tables only (no site traffic)
 python -m ruff check . ; python -m ruff format . ; python -m mypy src tests scripts
 python scripts/build_jmx.py                       # regenerate the .jmx plans (never edit them in the GUI)
 jmeter -n -t jmeter/<plan>.jmx -l reports/<plan>.jtl -e -o reports/<plan>-html
