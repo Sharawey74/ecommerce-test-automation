@@ -51,9 +51,15 @@ class ProductsPage(BasePage):
             )
         return result
 
-    def page_text(self) -> str:
-        """Visible text of the product area, to look for a 'no results' message."""
-        return self.driver.find_element(By.CSS_SELECTOR, ".features_items").text
+    def text_besides_cards(self) -> str:
+        """Visible text of the product area minus its title and the cards' own text.
+
+        Empty when the grid shows nothing but products; holds any 'no results' message.
+        """
+        area = self.find((By.CSS_SELECTOR, ".features_items")).text
+        for part in [self.title(), *(c.text for c in self.driver.find_elements(*self.CARDS))]:
+            area = area.replace(part, "", 1)
+        return area.strip()
 
     # sidebar ---------------------------------------------------------------
 
