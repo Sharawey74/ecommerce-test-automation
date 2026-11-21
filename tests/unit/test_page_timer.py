@@ -6,7 +6,7 @@ from pathlib import Path
 
 from selenium.webdriver.remote.webdriver import WebDriver
 
-from vv.core.page_timer import read_timing
+from vv.utils.page_timer import read_timing
 
 
 def test_read_timing_orders_milestones(driver: WebDriver, tmp_path: Path) -> None:
