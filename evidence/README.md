@@ -9,6 +9,7 @@ Final test output, copied from `reports/` (which is regenerated and not committe
 | `jmeter/results/` | Raw JMeter results (`.jtl`, CSV) from the CLI runs |
 | `jmeter/dashboards/` | JMeter HTML dashboards, zipped; unzip and open `index.html` |
 | `jmeter/console/` | Terminal output of each CLI run and the `check_jtl.py` verdict for the stress test |
+| `report-shots/` | Full-page headless-Chrome captures of the pytest-html report and the JMeter dashboards, for the PDF |
 | `jmeter/screenshots/` | JMeter GUI: plans (`*-plan`, `*-tree`), token extractor, Aggregate Reports and the stress Response Time Graph, loaded from the CLI `.jtl` files |
 
 ## Runs
