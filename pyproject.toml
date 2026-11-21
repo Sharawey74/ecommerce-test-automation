@@ -1,0 +1,26 @@
+# Tool configuration only. Dependencies: requirements.txt / requirements-dev.txt,
+# installed into the system Python (no virtual environment).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# -p no:dash: system Python has Dash installed, whose pytest plugin would load into every run
+addopts = "-ra --strict-markers --strict-config -p no:dash"
+markers = [
+    "req(id): requirement this test verifies, e.g. REQ-07",
+    "amazon: hits amazon.com; run one at a time, never in CI",
+]
+xfail_strict = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["docs", "*.md"]  # prose and the submitted plan are not formatted as code
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "PT", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "src"

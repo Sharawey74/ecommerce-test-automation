@@ -1,0 +1,49 @@
+# CLAUDE.md
+
+V&V course project. Selenium 4 + pytest functional tests on **Amazon** (25 TCs, one browser, no login) and
+JMeter load / login-load / stress tests on **Gatling's demo shop** (ecomm.gatling.io + api-ecomm.gatling.io).
+The deliverable is a PDF report in the sample's structure with the source code attached.
+
+## Read first
+
+| Need | File |
+| --- | --- |
+| What we test and why | [docs/test-plan.md](docs/test-plan.md) (as submitted, do not edit) |
+| Corrections to that plan | [docs/test-plan-review.md](docs/test-plan-review.md) |
+| What to build next: phases, checklists, done criteria | [PLAN.md](PLAN.md) |
+| Rules for code, tests, site conduct, Git | [docs/rules.md](docs/rules.md) |
+| Decisions, environment, progress log | [docs/context.md](docs/context.md) |
+
+`PLAN.md` and everything in `docs/` are local only (gitignored); CLAUDE.md is the one tracked doc.
+Before starting work, read the current phase in `PLAN.md` and the last entries of `docs/context.md`.
+After finishing a task, tick it in `PLAN.md` and add one dated line to the log in `docs/context.md`.
+
+## Commands
+
+```powershell
+# System Python 3.10, no virtual environment
+python -m pip install -r requirements-dev.txt     # install / update deps
+python -m pytest tests/unit                       # framework self-tests, no Amazon traffic
+python -m pytest tests/amazon -m amazon --html=reports/functional.html --junitxml=reports/junit.xml
+python -m ruff check . ; python -m ruff format . ; python -m mypy src tests
+jmeter -n -t jmeter/<plan>.jmx -l reports/<plan>.jtl -e -o reports/<plan>-html
+python scripts/check_jtl.py reports/<plan>.jtl    # p95 + error-rate verdict (phase 4)
+```
+
+## Layout
+
+`src/vv/core` timing and logging helpers · `src/vv/pages` page objects · `tests/unit` self-tests ·
+`tests/amazon` the 25 TCs (one file per scenario) · `jmeter/` `.jmx` plans and CSV data ·
+`scripts/` run and check scripts · `reports/` generated, ignored · `evidence/` final runs, committed.
+
+Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Python's OpenSSL in Selenium.
+`tests/conftest.py` clears it; any other script that makes HTTPS calls must clear it too.
+
+## Hard rules (full list in docs/rules.md)
+
+- Amazon: never run tests in parallel, in CI, or in a loop; never log in, check out or order;
+  never evade blocking (no VPN rotation, no undetected drivers, no CAPTCHA solving). A CAPTCHA is a **skip**.
+- All multi-user load goes to the Gatling demo shop only, with think time, at most 100 threads.
+- A test fails only when the site breaks its requirement. No `time.sleep`, no reruns, no order-dependent tests.
+- Page-load timing is recorded, never asserted inside a functional test.
+- Commits follow the user's git-workflow skill: Conventional Commits, one change per commit, stage by path, no AI attribution.

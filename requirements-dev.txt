@@ -1,0 +1,4 @@
+# Development: linting, formatting, type checking
+-r requirements.txt
+ruff>=0.8
+mypy>=1.13

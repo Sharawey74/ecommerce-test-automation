@@ -1,0 +1,29 @@
+# Project documents are kept local only; CLAUDE.md is the one tracked doc
+docs/
+PLAN.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Generated test output (final runs are copied into evidence/ at phase 5)
+reports/*
+!reports/.gitkeep
+screenshots/
+*.jtl
+jmeter.log
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local secrets and Claude local settings
+.env
+.claude/settings.local.json

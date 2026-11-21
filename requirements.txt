@@ -1,0 +1,4 @@
+# Runtime: what the test suite needs
+selenium>=4.27
+pytest>=8.3
+pytest-html>=4.1
