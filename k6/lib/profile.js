@@ -1,8 +1,6 @@
 // Shared load profiles, pass criteria and the end-of-test report.
 // Every number can be overridden with -e NAME=value so the approved figures can be matched exactly.
 
-import { textSummary } from 'https://jslib.k6.io/k6-summary/0.1.0/index.js';
-
 const num = (name, fallback) => {
   const v = __ENV[name];
   return v === undefined || v === '' ? fallback : Number(v);
@@ -63,13 +61,4 @@ function thresholds(withAbort) {
 
 export function think(sleepFn) {
   sleepFn(THINK_MIN_S + Math.random() * (THINK_MAX_S - THINK_MIN_S));
-}
-
-// Writes reports/k6-<name>-summary.json and .txt next to the console summary.
-export function summary(name) {
-  return (data) => ({
-    stdout: textSummary(data, { indent: ' ', enableColors: true }),
-    [`reports/k6-${name}-summary.json`]: JSON.stringify(data, null, 2),
-    [`reports/k6-${name}-summary.txt`]: textSummary(data, { indent: ' ', enableColors: false }),
-  });
 }
