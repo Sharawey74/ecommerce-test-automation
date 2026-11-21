@@ -1,0 +1,14 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795284841925,2014,GET /,200,OK,Smoke user 1-1,text,false,"The operation lasted too long: It took 2,014 milliseconds, but should not have lasted longer than 2,000 milliseconds.",45907,1079,1,1,https://quickpizza.grafana.com/,1198,0,1008
+1795284841925,1198,GET /-0,200,OK,Smoke user 1-1,text,true,,3436,157,1,1,https://quickpizza.grafana.com/,1198,0,1008
+1795284843230,326,GET /-1,200,OK,Smoke user 1-1,bin,true,,25731,451,1,1,https://quickpizza.grafana.com/images/pizza.png,322,0,0
+1795284843230,709,GET /-2,200,OK,Smoke user 1-1,text,true,,16740,471,1,1,https://quickpizza.grafana.com/_app/immutable/assets/0.kLK4yNcK.css,502,0,345
+1795284846290,150,GET /api/config,200,OK,Smoke user 1-1,text,true,,887,445,1,1,https://quickpizza.grafana.com/api/config,150,0,0
+1795284848468,156,GET /api/quotes,200,OK,Smoke user 1-1,text,true,,1053,445,1,1,https://quickpizza.grafana.com/api/quotes,155,0,0
+1795284851267,152,GET /api/tools,200,OK,Smoke user 1-1,text,true,,603,483,1,1,https://quickpizza.grafana.com/api/tools,152,0,0
+1795284852666,221,POST /api/pizza,200,OK,Smoke user 1-1,text,true,,1158,666,1,1,https://quickpizza.grafana.com/api/pizza,221,0,0
+1795284854739,158,POST /api/csrf-token,200,OK,Smoke user 1-1,,true,,606,469,1,1,https://quickpizza.grafana.com/api/csrf-token,158,0,0
+1795284856578,157,POST /api/users/token/login,200,OK,Smoke user 1-1,text,true,,744,624,1,1,https://quickpizza.grafana.com/api/users/token/login?set_cookie=true,157,0,0
+1795284858432,271,POST /api/pizza,200,OK,Smoke user 1-1,text,true,,1191,698,1,1,https://quickpizza.grafana.com/api/pizza,271,0,0
+1795284861641,172,POST /api/ratings,201,Created,Smoke user 1-1,text,true,,602,566,1,1,https://quickpizza.grafana.com/api/ratings,172,0,0
+1795284863827,183,GET /api/ratings,200,OK,Smoke user 1-1,text,true,,2291,517,1,1,https://quickpizza.grafana.com/api/ratings,183,0,0

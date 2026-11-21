@@ -16,6 +16,9 @@ reports/*
 !reports/.gitkeep
 screenshots/
 *.jtl
+# final evidence is committed (phase 5)
+!evidence/**/screenshots/
+!evidence/**/*.jtl
 jmeter.log
 
 # Editors / OS
