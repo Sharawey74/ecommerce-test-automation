@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="25" time="254.713" timestamp="2026-11-21T20:00:25.892357+02:00" hostname="DESKTOP-T6GSL92"><testcase classname="tests.functional.test_ts1_login.TestTS1Login" name="test_tc1_1_register_new_user" time="10.805" /><testcase classname="tests.functional.test_ts1_login.TestTS1Login" name="test_tc1_2_valid_login" time="11.357" /><testcase classname="tests.functional.test_ts1_login.TestTS1Login" name="test_tc1_3_wrong_password_rejected" time="6.487" /><testcase classname="tests.functional.test_ts1_login.TestTS1Login" name="test_tc1_4_duplicate_email_rejected" time="7.393" /><testcase classname="tests.functional.test_ts1_login.TestTS1Login" name="test_tc1_5_logout_ends_session" time="10.730" /><testcase classname="tests.functional.test_ts2_search_filter.TestTS2SearchFilter" name="test_tc2_1_search_jeans" time="6.886" /><testcase classname="tests.functional.test_ts2_search_filter.TestTS2SearchFilter" name="test_tc2_2_search_top" time="8.810"><failure message="AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']&#10;assert not ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']">self = &lt;test_ts2_search_filter.TestTS2SearchFilter object at 0x000001F715F70130&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="f280444a4a959a51b4afe506d75b22a9")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716069090&gt;
+
+    @pytest.mark.req("REQ-06")
+    def test_tc2_2_search_top(self, driver: WebDriver, page_timing: RecordTiming) -&gt; None:
+        """Search for 'top'.
+    
+        Expected: title "SEARCHED PRODUCTS", at least one card, every card name contains
+        "top" (case-insensitive).
+        """
+&gt;       self._search(driver, page_timing, "TC2.2", "top")
+
+tests\functional\test_ts2_search_filter.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="f280444a4a959a51b4afe506d75b22a9")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716069090&gt;, tc = 'TC2.2', keyword = 'top'
+
+    @staticmethod
+    def _search(driver: WebDriver, page_timing: RecordTiming, tc: str, keyword: str) -&gt; None:
+        page = ProductsPage(driver).open()
+        page.search(keyword)
+        page_timing(tc)
+    
+        title = page.title()
+        names = [card.name for card in page.cards()]
+        misses = [n for n in names if keyword.lower() not in n.lower()]
+    
+        assert title.upper() == "SEARCHED PRODUCTS", f"title is {title!r}"
+        assert names, "no products found"
+&gt;       assert not misses, f"{len(misses)} of {len(names)} names lack {keyword!r}: {misses}"
+E       AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']
+E       assert not ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']
+
+tests\functional\test_ts2_search_filter.py:31: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts2_search_filter.TestTS2SearchFilter" name="test_tc2_3_no_match_message" time="6.862"><failure message="AssertionError: no 'no results' message (text: '')&#10;assert None&#10; +  where None = &lt;built-in method search of re.Pattern object at 0x000001F71342DC90&gt;('')&#10; +    where &lt;built-in method search of re.Pattern object at 0x000001F71342DC90&gt; = re.compile('\\bno\\b.*\\b(products?|results?|match)|not found|nothing', re.IGNORECASE).search">self = &lt;test_ts2_search_filter.TestTS2SearchFilter object at 0x000001F715F71CF0&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="11e7bf00ece7676b2dbd7c3ade516fd6")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716132A70&gt;
+
+    @pytest.mark.req("REQ-07")
+    def test_tc2_3_no_match_message(self, driver: WebDriver, page_timing: RecordTiming) -&gt; None:
+        """Search for a keyword no product has ('xqzvwplkjh').
+    
+        Expected: no cards, and a message telling the user that no products match.
+        """
+        page = ProductsPage(driver).open()
+        page.search("xqzvwplkjh")
+        page_timing("TC2.3")
+    
+        cards = page.cards()
+        message = page.text_besides_cards()
+    
+        assert not cards, f"{len(cards)} products shown for a nonsense keyword"
+&gt;       assert NO_MATCH_MESSAGE.search(message), f"no 'no results' message (text: {message!r})"
+E       AssertionError: no 'no results' message (text: '')
+E       assert None
+E        +  where None = &lt;built-in method search of re.Pattern object at 0x000001F71342DC90&gt;('')
+E        +    where &lt;built-in method search of re.Pattern object at 0x000001F71342DC90&gt; = re.compile('\\bno\\b.*\\b(products?|results?|match)|not found|nothing', re.IGNORECASE).search
+
+tests\functional\test_ts2_search_filter.py:65: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts2_search_filter.TestTS2SearchFilter" name="test_tc2_4_category_women_dress" time="10.936" /><testcase classname="tests.functional.test_ts2_search_filter.TestTS2SearchFilter" name="test_tc2_5_brand_polo" time="11.736" /><testcase classname="tests.functional.test_ts3_cart.TestTS3Cart" name="test_tc3_1_add_one_item" time="6.534" /><testcase classname="tests.functional.test_ts3_cart.TestTS3Cart" name="test_tc3_2_add_same_item_twice" time="6.841" /><testcase classname="tests.functional.test_ts3_cart.TestTS3Cart" name="test_tc3_3_quantity_zero_rejected" time="6.401"><failure message="AssertionError: quantity 0 was accepted (modal: '\ue876\nAdded!\nYour product has been added to cart.\nView Cart\nContinue Shopping'); cart: [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]&#10;assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]">self = &lt;test_ts3_cart.TestTS3Cart object at 0x000001F714E8D1E0&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="465157528d5d1a356ec0ac39e0c88c6d")&gt;
+
+    @pytest.mark.req("REQ-11")
+    def test_tc3_3_quantity_zero_rejected(self, driver: WebDriver) -&gt; None:
+        """Set quantity 0 on product 1 and click Add to cart.
+    
+        Expected: rejected; the cart holds no row for product 1.
+        """
+        product = ProductPage(driver).open_product(1)
+        product.set_quantity("0")
+        modal = product.try_add_to_cart()
+    
+        rows = CartPage(driver).open().rows()
+    
+&gt;       assert not [r for r in rows if r.product_id == 1], (
+            f"quantity 0 was accepted (modal: {modal!r}); cart: {rows}"
+        )
+E       AssertionError: quantity 0 was accepted (modal: '\ue876\nAdded!\nYour product has been added to cart.\nView Cart\nContinue Shopping'); cart: [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]
+E       assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]
+
+tests\functional\test_ts3_cart.py:64: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts3_cart.TestTS3Cart" name="test_tc3_4_negative_quantity_rejected" time="5.875"><failure message="AssertionError: cart shows invalid rows: [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]&#10;assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]">self = &lt;test_ts3_cart.TestTS3Cart object at 0x000001F714E8E320&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="33173ee30a2738122886bce6ead33bea")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716133AC0&gt;
+
+    @pytest.mark.req("REQ-11")
+    def test_tc3_4_negative_quantity_rejected(
+        self, driver: WebDriver, page_timing: RecordTiming
+    ) -&gt; None:
+        """Set quantity -3 on product 1, click Add to cart, open the cart.
+    
+        Expected: the cart never shows a quantity below 1 or a negative total.
+        """
+        product = ProductPage(driver).open_product(1)
+        product.set_quantity("-3")
+        product.try_add_to_cart()
+        cart = CartPage(driver).open()
+        page_timing("TC3.4")
+    
+        bad = [r for r in cart.rows() if r.quantity &lt; 1 or r.total &lt; 0]
+    
+&gt;       assert not bad, f"cart shows invalid rows: {bad}"
+E       AssertionError: cart shows invalid rows: [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]
+E       assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]
+
+tests\functional\test_ts3_cart.py:84: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts3_cart.TestTS3Cart" name="test_tc3_5_remove_item" time="7.152" /><testcase classname="tests.functional.test_ts4_checkout.TestTS4Checkout" name="test_tc4_1_guest_checkout_asks_to_log_in" time="6.369" /><testcase classname="tests.functional.test_ts4_checkout.TestTS4Checkout" name="test_tc4_2_guest_cannot_open_checkout" time="7.888"><failure message="AssertionError: guest sees the checkout page at /checkout with 'Place Order'&#10;assert (False or not True)&#10; +  where False = &lt;built-in method startswith of str object at 0x000001F715F554B0&gt;('/login')&#10; +    where &lt;built-in method startswith of str object at 0x000001F715F554B0&gt; = '/checkout'.startswith&#10; +      where '/checkout' = &lt;vv.pages.checkout_page.CheckoutPage object at 0x000001F716171AB0&gt;.path&#10; +  and   True = is_present(('css selector', &quot;a[href='/payment']&quot;))&#10;[+2 more lines; full report in element text]">self = &lt;test_ts4_checkout.TestTS4Checkout object at 0x000001F714E84070&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="dcc23512fea1275b4de15699c4acf5c6")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716174160&gt;
+
+    @pytest.mark.req("REQ-13")
+    def test_tc4_2_guest_cannot_open_checkout(
+        self, driver: WebDriver, page_timing: RecordTiming
+    ) -&gt; None:
+        """As a guest with an item in the cart, open /checkout directly.
+    
+        Expected: redirect to /login, or at least no address, review or Place Order.
+        """
+        fill_cart(driver, 1)
+        page = CheckoutPage(driver).open()
+        page_timing("TC4.2")
+    
+&gt;       assert page.path.startswith("/login") or not page.is_present(page.PLACE_ORDER), (
+            f"guest sees the checkout page at {page.path} with 'Place Order'"
+        )
+E       AssertionError: guest sees the checkout page at /checkout with 'Place Order'
+E       assert (False or not True)
+E        +  where False = &lt;built-in method startswith of str object at 0x000001F715F554B0&gt;('/login')
+E        +    where &lt;built-in method startswith of str object at 0x000001F715F554B0&gt; = '/checkout'.startswith
+E        +      where '/checkout' = &lt;vv.pages.checkout_page.CheckoutPage object at 0x000001F716171AB0&gt;.path
+E        +  and   True = is_present(('css selector', "a[href='/payment']"))
+E        +    where is_present = &lt;vv.pages.checkout_page.CheckoutPage object at 0x000001F716171AB0&gt;.is_present
+E        +    and   ('css selector', "a[href='/payment']") = &lt;vv.pages.checkout_page.CheckoutPage object at 0x000001F716171AB0&gt;.PLACE_ORDER
+
+tests\functional\test_ts4_checkout.py:44: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts4_checkout.TestTS4Checkout" name="test_tc4_3_delivery_address_is_users" time="10.648" /><testcase classname="tests.functional.test_ts4_checkout.TestTS4Checkout" name="test_tc4_4_order_totals_add_up" time="12.814" /><testcase classname="tests.functional.test_ts4_checkout.TestTS4Checkout" name="test_tc4_5_payment_requires_card" time="19.238" /><testcase classname="tests.functional.test_ts5_order_confirmation.TestTS5OrderConfirmation" name="test_tc5_1_order_confirmed" time="18.600" /><testcase classname="tests.functional.test_ts5_order_confirmation.TestTS5OrderConfirmation" name="test_tc5_2_invoice_download" time="15.219" /><testcase classname="tests.functional.test_ts5_order_confirmation.TestTS5OrderConfirmation" name="test_tc5_3_cart_empty_after_order" time="14.826" /><testcase classname="tests.functional.test_ts5_order_confirmation.TestTS5OrderConfirmation" name="test_tc5_4_no_confirmation_without_order" time="4.391"><failure message="AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 without an order&#10;assert 'ORDER PLACED!' is None">self = &lt;test_ts5_order_confirmation.TestTS5OrderConfirmation object at 0x000001F714E88A90&gt;
+driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="b120da08345b57dafc6c2729c7350ae6")&gt;
+page_timing = &lt;function page_timing.&lt;locals&gt;.record at 0x000001F716174DC0&gt;
+
+    @pytest.mark.req("REQ-19")
+    def test_tc5_4_no_confirmation_without_order(
+        self, driver: WebDriver, page_timing: RecordTiming
+    ) -&gt; None:
+        """As a guest who placed no order, open /payment_done/0.
+    
+        Expected: no order confirmation (a redirect to login or an error instead).
+        """
+        page = PaymentPage(driver).open("/payment_done/0")
+        page_timing("TC5.4")
+    
+        heading = page.order_placed_text()
+    
+&gt;       assert heading is None, f"guest sees {heading!r} at {page.path} without an order"
+E       AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 without an order
+E       assert 'ORDER PLACED!' is None
+
+tests\functional\test_ts5_order_confirmation.py:85: AssertionError</failure></testcase><testcase classname="tests.functional.test_ts5_order_confirmation.TestTS5OrderConfirmation" name="test_tc5_5_continue_still_logged_in" time="17.724" /></testsuite></testsuites>
