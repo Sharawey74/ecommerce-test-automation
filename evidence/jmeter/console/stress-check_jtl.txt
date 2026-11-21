@@ -1,0 +1,20 @@
+Per sampler (stress.jtl)
+Name                                       Count   Err %   Avg ms   p95 ms  Verdict
+GET /                                       3884    0.98      658     1277  pass
+GET /api/config                             3812    0.00      175      232  pass
+GET /api/quotes                             3723    0.00      174      234  pass
+GET /api/tools                              3639    0.00      171      212  pass
+POST /api/pizza                             3567    0.00      242      302  pass
+TOTAL                                      18625    0.20      287      679  pass
+
+Per step
+Name                                       Count   Err %   Avg ms   p95 ms  Verdict
+Step 1: 10 users                             499    0.40      285      631  pass
+Step 2: 25 users                            1244    0.00      275      609  pass
+Step 3: 50 users                            2511    0.00      270      544  pass
+Step 4: 100 users                           5004    0.04      283      678  pass
+Step 5: 200 users                           9367    0.36      296      770  pass
+
+No step crossed the limits.
+
+VERDICT: PASS
