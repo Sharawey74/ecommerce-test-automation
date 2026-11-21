@@ -8,7 +8,8 @@ The deliverable is a PDF report in the sample's structure with the source code a
 
 | Need | File |
 | --- | --- |
-| What we test and why | [docs/test-plan.md](docs/test-plan.md) (as submitted, do not edit) |
+| **Final scope**: websites, 18 REQs, 25 TCs, JMeter tests | [docs/test-cases.md](docs/test-cases.md) |
+| Original plan and reasoning | [docs/test-plan.md](docs/test-plan.md) (as submitted, do not edit) |
 | Corrections to that plan | [docs/test-plan-review.md](docs/test-plan-review.md) |
 | What to build next: phases, checklists, done criteria | [PLAN.md](PLAN.md) |
 | Rules for code, tests, site conduct, Git | [docs/rules.md](docs/rules.md) |
@@ -33,7 +34,7 @@ python scripts/check_jtl.py reports/<plan>.jtl    # p95 + error-rate verdict (ph
 ## Layout
 
 `src/vv/core` timing and logging helpers · `src/vv/pages` page objects · `tests/unit` self-tests ·
-`tests/amazon` the 25 TCs (one file per scenario) · `jmeter/` `.jmx` plans and CSV data ·
+`tests/amazon` the 25 TCs (`test_ts1_search.py` … `test_ts5_signin_navigation.py`) · `jmeter/` `.jmx` plans and CSV data ·
 `scripts/` run and check scripts · `reports/` generated, ignored · `evidence/` final runs, committed.
 
 Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Python's OpenSSL in Selenium.
@@ -43,7 +44,10 @@ Environment quirk: Avast sets `SSLKEYLOGFILE` to a named pipe, which hangs Pytho
 
 - Amazon: never run tests in parallel, in CI, or in a loop; never log in, check out or order;
   never evade blocking (no VPN rotation, no undetected drivers, no CAPTCHA solving). A CAPTCHA is a **skip**.
+- TS5 sign-in tests use only an empty, malformed or invented email; never a real account or a password.
 - All multi-user load goes to the Gatling demo shop only, with think time, at most 100 threads.
+  No public demo permits 1,000 users; anything above 100 needs a self-hosted target.
+- Aim for 5–7 genuine failures of 25 by choosing tests where the site really deviates; never bend an oracle.
 - A test fails only when the site breaks its requirement. No `time.sleep`, no reruns, no order-dependent tests.
 - Page-load timing is recorded, never asserted inside a functional test.
 - Commits follow the user's git-workflow skill: Conventional Commits, one change per commit, stage by path, no AI attribution.
