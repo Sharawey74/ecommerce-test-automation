@@ -67,12 +67,26 @@ def no_answer_reason(request: str, statuses: list[int]) -> str | None:
     return None
 
 
+def _statuses(driver: WebDriver, request: str) -> list[int]:
+    return [int(s) for s in driver.execute_script(_STATUSES_JS, request)]
+
+
 def skip_if_unanswered(driver: WebDriver, request: str) -> None:
     """After an expected AJAX result did not show: skip when the site never answered the call."""
-    statuses = [int(s) for s in driver.execute_script(_STATUSES_JS, request)]
-    reason = no_answer_reason(request, statuses)
+    reason = no_answer_reason(request, _statuses(driver, request))
     if reason is not None:
         pytest.skip(f"site unavailable: {reason}")
+
+
+def skip_if_server_error(driver: WebDriver, request: str) -> None:
+    """After an AJAX result that may rightly be absent did not show: skip only on a 5xx answer.
+
+    Unlike ``skip_if_unanswered``, a call that was never sent is not a skip: the page may have
+    refused the input before sending anything, which is the behaviour a negative test wants.
+    """
+    statuses = _statuses(driver, request)
+    if statuses and statuses[-1] >= 500:
+        pytest.skip(f"site unavailable: HTTP {statuses[-1]} on {request}")
 
 
 def skip_page_load_timeout(url: str, exc: Exception) -> None:

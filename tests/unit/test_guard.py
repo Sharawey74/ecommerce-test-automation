@@ -13,6 +13,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from vv.utils.guard import (
     guard,
     no_answer_reason,
+    skip_if_server_error,
     skip_if_unanswered,
     unavailable_reason,
     watch_requests,
@@ -122,3 +123,21 @@ def test_skip_if_unanswered_reads_ajax_status(driver: WebDriver, local_server: s
     watch_requests(driver)  # nothing sent since: counts as unanswered
     with pytest.raises(pytest.skip.Exception, match="no answer to /503"):
         skip_if_unanswered(driver, "/503")
+
+
+def test_skip_if_server_error_ignores_a_call_never_sent(
+    driver: WebDriver, local_server: str
+) -> None:
+    driver.get(f"{local_server}/200")
+
+    watch_requests(driver)  # nothing sent: the page refused the input, no skip
+    skip_if_server_error(driver, "/503")
+
+    watch_requests(driver)
+    driver.execute_async_script(_FETCH_JS, f"{local_server}/201")
+    skip_if_server_error(driver, "/201")  # answered: no skip
+
+    watch_requests(driver)
+    driver.execute_async_script(_FETCH_JS, f"{local_server}/503")
+    with pytest.raises(pytest.skip.Exception, match="HTTP 503 on /503"):
+        skip_if_server_error(driver, "/503")
