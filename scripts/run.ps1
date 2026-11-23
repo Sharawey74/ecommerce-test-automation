@@ -11,6 +11,9 @@ $OldHeadless = $env:HEADLESS
 Remove-Item Env:SSLKEYLOGFILE -ErrorAction SilentlyContinue
 if ($Headless) { $env:HEADLESS = '1' }
 New-Item -ItemType Directory -Force reports | Out-Null
+# --live: one PASS / FAIL / SKIP line per test (src/vv/utils/live_report.py) instead of dots.
+# --tb=short: one line per stack frame, so Selenium errors stay readable (also in the HTML report).
+$PytestLive = @('-q', '--live', '--tb=short', '-p', 'no:cacheprovider', '-o', 'console_output_style=classic')
 
 $Scenarios = @{
     TestTS1Login               = 'TS1 Login and account'
@@ -99,21 +102,16 @@ function Write-GroupTable([object[]]$Rows, [scriptblock]$Key, [string]$Header) {
 
 try {
 # ---------------------------------------------------------------------------------------------
-Write-Banner 'Unit self-tests (framework checks, no site traffic)'
+Write-Banner 'Unit self-tests (framework checks on local pages, no site traffic)'
 # Delete each stage's old result file right before that stage, so a crashed run is never reported
 # with the previous run's file (and -UnitOnly never touches the functional results).
 Remove-Item reports/unit-junit.xml -ErrorAction SilentlyContinue
-python -m pytest tests/unit -q --no-header -p no:cacheprovider --junitxml=reports/unit-junit.xml
+python -m pytest tests/unit @PytestLive --junitxml=reports/unit-junit.xml
 $unitExit = $LASTEXITCODE
 if (-not (Test-Path reports/unit-junit.xml)) { Write-Host 'No unit-test results written.' -ForegroundColor Red; exit 1 }
 
-Write-Banner 'Unit test results'
+Write-Banner 'Unit test summary'
 $unit = @(Read-JUnit reports/unit-junit.xml)
-foreach ($g in ($unit | Group-Object Module | Sort-Object Name)) {
-    Write-Host ''
-    Write-Host ("  {0}.py" -f $g.Name) -ForegroundColor White
-    foreach ($r in $g.Group) { Write-Row $r.Status '' $r.Name $r.Time $r.Reason }
-}
 Write-GroupTable $unit { $_.Module } 'Module'
 $unitTotals = Write-Totals $unit 'Unit tests'
 
@@ -125,9 +123,9 @@ if ($unitExit -ne 0) {
 if ($UnitOnly) { Write-Host ("`n  Done in {0:mm\:ss}." -f $Total.Elapsed); exit 0 }
 
 # ---------------------------------------------------------------------------------------------
-Write-Banner 'Functional suite (automationexercise.com, 25 TCs, one at a time)'
+Write-Banner 'Functional suite (automationexercise.com, 25 TCs in 5 scenarios, one at a time)'
 Remove-Item reports/junit.xml -ErrorAction SilentlyContinue
-python -m pytest tests/functional -m functional --no-header -p no:cacheprovider `
+python -m pytest tests/functional -m functional @PytestLive `
     --html=reports/functional.html --self-contained-html --junitxml=reports/junit.xml
 $suiteExit = $LASTEXITCODE
 if (-not (Test-Path reports/junit.xml)) { Write-Host 'No functional results written.' -ForegroundColor Red; exit 1 }
