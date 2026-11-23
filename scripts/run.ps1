@@ -4,7 +4,9 @@
 param([switch]$Headless, [switch]$UnitOnly)
 
 $ErrorActionPreference = 'Stop'
-Set-Location (Split-Path $PSScriptRoot -Parent)
+# Work from the repo root, but give the caller back their own folder and HEADLESS value at the end.
+Push-Location (Split-Path $PSScriptRoot -Parent)
+$OldHeadless = $env:HEADLESS
 # Avast sets SSLKEYLOGFILE to a named pipe that hangs Python's OpenSSL.
 Remove-Item Env:SSLKEYLOGFILE -ErrorAction SilentlyContinue
 if ($Headless) { $env:HEADLESS = '1' }
@@ -95,8 +97,12 @@ function Write-GroupTable([object[]]$Rows, [scriptblock]$Key, [string]$Header) {
     }
 }
 
+try {
 # ---------------------------------------------------------------------------------------------
 Write-Banner 'Unit self-tests (framework checks, no site traffic)'
+# Delete each stage's old result file right before that stage, so a crashed run is never reported
+# with the previous run's file (and -UnitOnly never touches the functional results).
+Remove-Item reports/unit-junit.xml -ErrorAction SilentlyContinue
 python -m pytest tests/unit -q --no-header -p no:cacheprovider --junitxml=reports/unit-junit.xml
 $unitExit = $LASTEXITCODE
 if (-not (Test-Path reports/unit-junit.xml)) { Write-Host 'No unit-test results written.' -ForegroundColor Red; exit 1 }
@@ -120,9 +126,11 @@ if ($UnitOnly) { Write-Host ("`n  Done in {0:mm\:ss}." -f $Total.Elapsed); exit 
 
 # ---------------------------------------------------------------------------------------------
 Write-Banner 'Functional suite (automationexercise.com, 25 TCs, one at a time)'
+Remove-Item reports/junit.xml -ErrorAction SilentlyContinue
 python -m pytest tests/functional -m functional --no-header -p no:cacheprovider `
     --html=reports/functional.html --self-contained-html --junitxml=reports/junit.xml
 $suiteExit = $LASTEXITCODE
+if (-not (Test-Path reports/junit.xml)) { Write-Host 'No functional results written.' -ForegroundColor Red; exit 1 }
 
 Write-Banner 'Functional results and page-load timing'
 $func = @(Read-JUnit reports/junit.xml)
@@ -158,3 +166,8 @@ Write-Host ('  Total time: {0:mm\:ss}' -f $Total.Elapsed)
 Write-Host '  Reports: reports/functional.html | reports/junit.xml | reports/unit-junit.xml | reports/timing.csv'
 
 exit $suiteExit
+}
+finally {
+    Pop-Location
+    $env:HEADLESS = $OldHeadless
+}
