@@ -145,7 +145,7 @@ Write-GroupTable $func { $Scenarios[$_.Class] } 'Scenario'
 $funcTotals = Write-Totals $func 'Functional'
 
 Write-Host ''
-Write-Host '  Page-load timing (median per TC over all runs so far)' -ForegroundColor White
+Write-Host '  Page-load timing (median per TC, last run of each day)' -ForegroundColor White
 Write-Rule
 python scripts/timing_report.py
 

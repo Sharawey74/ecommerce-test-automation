@@ -34,6 +34,18 @@ def test_median_over_runs_and_last_row_per_run(tmp_path: Path) -> None:
     assert row.verdicts == (GOOD, GOOD, GOOD)
 
 
+def test_only_last_run_of_each_day_counts(tmp_path: Path) -> None:
+    path = tmp_path / "timing.csv"
+    append_timing("20261121T200026", "TC1.1", "u", Timing(100, 100, 100), path)
+    append_timing("20261123T161909", "TC1.1", "u", Timing(9000, 9000, 9000), path)  # same day
+    append_timing("20261123T163729", "TC1.1", "u", Timing(300, 300, 300), path)
+
+    [row] = summarize(path)
+
+    assert row.runs == 2
+    assert row.ttfb_ms == 200
+
+
 def test_overall_is_worst_metric_and_tcs_sorted(tmp_path: Path) -> None:
     path = tmp_path / "timing.csv"
     append_timing("r1", "TC2.10", "u", Timing(100, 100, 100), path)
