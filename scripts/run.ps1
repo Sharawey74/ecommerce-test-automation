@@ -158,7 +158,12 @@ Write-Host ('=' * 78) -ForegroundColor DarkCyan
 '  {0,-14}{1,7}{2,7}{3,7}{4,7}' -f 'Unit', $unitTotals.Total, $unitTotals.Pass, $unitTotals.Fail, $unitTotals.Skip | Write-Host
 '  {0,-14}{1,7}{2,7}{3,7}{4,7}' -f 'Functional', $funcTotals.Total, $funcTotals.Pass, $funcTotals.Fail, $funcTotals.Skip | Write-Host
 if ($funcTotals.Total) {
-    Write-Host ('  Functional failure rate: {0:P0} (genuine site defects; a 5xx is a skip)' -f ($funcTotals.Fail / $funcTotals.Total))
+    # A skip (5xx, page never loaded, AJAX call unanswered) has no verdict, so show both rates.
+    $judged = $funcTotals.Total - $funcTotals.Skip
+    $ofJudged = if ($judged) { '{0:P0}' -f ($funcTotals.Fail / $judged) } else { 'n/a' }
+    Write-Host ('  Functional failures: {0} of {1} TCs ({2:P0}); {0} of {3} with a verdict ({4})' -f `
+        $funcTotals.Fail, $funcTotals.Total, ($funcTotals.Fail / $funcTotals.Total), $judged, $ofJudged)
+    Write-Host '  A failure is a site defect; an unavailable site (5xx, no load, no answer) is a skip.' -ForegroundColor DarkGray
 }
 Write-Host ('  Total time: {0:mm\:ss}' -f $Total.Elapsed)
 Write-Host '  Reports: reports/functional.html | reports/junit.xml | reports/unit-junit.xml | reports/timing.csv'
