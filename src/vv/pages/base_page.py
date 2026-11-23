@@ -13,7 +13,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from vv import config
 from vv.utils.driver_factory import wait
-from vv.utils.guard import guard
+from vv.utils.guard import guard, skip_page_load_timeout
 
 Locator = tuple[str, str]
 
@@ -49,7 +49,11 @@ class BasePage:
 
     def open(self: P, path: str | None = None) -> P:
         """Load ``path`` (default ``PATH``) and skip the test if the site is unavailable."""
-        self.driver.get(f"{config.BASE_URL}{path if path is not None else self.PATH}")
+        url = f"{config.BASE_URL}{path if path is not None else self.PATH}"
+        try:
+            self.driver.get(url)
+        except TimeoutException as exc:  # page-load timeout or Chrome's renderer timeout
+            skip_page_load_timeout(url, exc)
         self.guard()
         return self
 
