@@ -1,6 +1,8 @@
 # Project documents are kept local only; CLAUDE.md is the one tracked doc
 docs/
 PLAN.md
+study-guide.md
+V&V Project*.md
 
 # Python
 __pycache__/
