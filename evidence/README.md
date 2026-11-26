@@ -21,6 +21,7 @@ Final test output, copied from `reports/` (which is regenerated and not committe
 | --- | --- | --- | --- | --- |
 | Functional run 1 | 2026-11-21 | 19 | 6 | 0 |
 | Functional run 2 (fails on TC2.5 and TC3.2 are environment errors, not defects; no `junit.xml`, see `run.log`) | 2026-11-23 | 14 | 7 | 4 |
+| Functional run 3 (same 6 fails as run 1; also `unit-junit.xml` and the terminal output `console.txt`) | 2026-11-25 | 19 | 6 | 0 |
 | JMeter smoke, page load, login load, stress | 2026-11-21 | see `jmeter/console/` | | |
 | k6 load + stress, 500 users (QuickPizza), see `k6/` | 2026-11-21 | 2 | 0 | 0 |
 | k6 eBay smoke (blocked, HTTP 403) | 2026-11-21 | 0 | 1 | 0 |
