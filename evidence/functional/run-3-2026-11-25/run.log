@@ -1,0 +1,245 @@
+2026-11-21 19:47:32,079 INFO    vv.functional: tests/functional/test_zz_tmp_hook.py::test_tmp_fail failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tmp_fail.png
+2026-11-21 19:51:20,893 INFO    vv.utils.account_api: created test account vv-9ed87282a0d8@example.com
+2026-11-21 19:51:26,064 INFO    vv.functional: test_tc1_2_valid_login timing https://automationexercise.com/ Timing(ttfb_ms=1581.5, dom_ready_ms=1763.7000000029802, load_ms=3242.10000000149)
+2026-11-21 19:51:27,058 INFO    vv.utils.account_api: deleted test account vv-9ed87282a0d8@example.com
+2026-11-21 20:00:32,142 INFO    vv.functional: test_tc1_1_register_new_user timing https://automationexercise.com/account_created Timing(ttfb_ms=1251.6000000014901, dom_ready_ms=1305.0, load_ms=1306.800000000745)
+2026-11-21 20:00:34,635 INFO    vv.utils.account_api: deleted test account vv-10348e9ea328@example.com
+2026-11-21 20:00:39,397 INFO    vv.utils.account_api: created test account vv-23872b8a877c@example.com
+2026-11-21 20:00:45,015 INFO    vv.functional: test_tc1_2_valid_login timing https://automationexercise.com/ Timing(ttfb_ms=1999.3999999985099, dom_ready_ms=2154.89999999851, load_ms=3602.60000000149)
+2026-11-21 20:00:46,019 INFO    vv.utils.account_api: deleted test account vv-23872b8a877c@example.com
+2026-11-21 20:00:50,352 INFO    vv.utils.account_api: created test account vv-c5feacb1c5b7@example.com
+2026-11-21 20:00:52,023 INFO    vv.functional: test_tc1_3_wrong_password_rejected timing https://automationexercise.com/login Timing(ttfb_ms=438.1000000014901, dom_ready_ms=474.69999999925494, load_ms=475.80000000074506)
+2026-11-21 20:00:52,505 INFO    vv.utils.account_api: deleted test account vv-c5feacb1c5b7@example.com
+2026-11-21 20:00:56,639 INFO    vv.utils.account_api: created test account vv-1f41cd8e99c7@example.com
+2026-11-21 20:00:58,769 INFO    vv.functional: test_tc1_4_duplicate_email_rejected timing https://automationexercise.com/signup Timing(ttfb_ms=300.19999999925494, dom_ready_ms=336.3999999985099, load_ms=337.69999999925494)
+2026-11-21 20:00:59,878 INFO    vv.utils.account_api: deleted test account vv-1f41cd8e99c7@example.com
+2026-11-21 20:01:03,455 INFO    vv.utils.account_api: created test account vv-68f4a70ab3ee@example.com
+2026-11-21 20:01:09,632 INFO    vv.functional: test_tc1_5_logout_ends_session timing https://automationexercise.com/login Timing(ttfb_ms=569.6999999992549, dom_ready_ms=597.4000000022352, load_ms=599.1000000014901)
+2026-11-21 20:01:10,601 INFO    vv.utils.account_api: deleted test account vv-68f4a70ab3ee@example.com
+2026-11-21 20:01:17,369 INFO    vv.functional: test_tc2_1_search_jeans timing https://automationexercise.com/products?search=jeans Timing(ttfb_ms=304.6000000014901, dom_ready_ms=344.20000000298023, load_ms=982.0)
+2026-11-21 20:01:25,457 INFO    vv.functional: test_tc2_2_search_top timing https://automationexercise.com/products?search=top Timing(ttfb_ms=466.5, dom_ready_ms=542.6000000014901, load_ms=1387.4000000022352)
+2026-11-21 20:01:27,027 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_2_search_top failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_2_search_top.png
+2026-11-21 20:01:33,905 INFO    vv.functional: test_tc2_3_no_match_message timing https://automationexercise.com/products?search=xqzvwplkjh Timing(ttfb_ms=278.0, dom_ready_ms=313.6000000014901, load_ms=315.5)
+2026-11-21 20:01:34,272 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_3_no_match_message failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_3_no_match_message.png
+2026-11-21 20:01:42,601 INFO    vv.functional: test_tc2_4_category_women_dress timing https://automationexercise.com/category_products/1 Timing(ttfb_ms=615.7000000029802, dom_ready_ms=671.0, load_ms=1208.800000000745)
+2026-11-21 20:01:51,736 INFO    vv.functional: test_tc2_5_brand_polo timing https://automationexercise.com/brand_products/Polo Timing(ttfb_ms=295.9000000022352, dom_ready_ms=331.80000000074506, load_ms=1073.699999999255)
+2026-11-21 20:02:03,412 INFO    vv.functional: test_tc3_1_add_one_item timing https://automationexercise.com/view_cart Timing(ttfb_ms=344.69999999925494, dom_ready_ms=383.4000000022352, load_ms=647.8000000007451)
+2026-11-21 20:02:10,212 INFO    vv.functional: test_tc3_2_add_same_item_twice timing https://automationexercise.com/view_cart Timing(ttfb_ms=298.69999999925494, dom_ready_ms=365.69999999925494, load_ms=610.5)
+2026-11-21 20:02:17,028 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_3_quantity_zero_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_3_quantity_zero_rejected.png
+2026-11-21 20:02:22,799 INFO    vv.functional: test_tc3_4_negative_quantity_rejected timing https://automationexercise.com/view_cart Timing(ttfb_ms=293.79999999701977, dom_ready_ms=354.0999999977648, load_ms=632.2999999970198)
+2026-11-21 20:02:23,134 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_4_negative_quantity_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_4_negative_quantity_rejected.png
+2026-11-21 20:02:44,540 INFO    vv.functional: test_tc4_2_guest_cannot_open_checkout timing https://automationexercise.com/checkout Timing(ttfb_ms=278.5, dom_ready_ms=1112.4000000022352, load_ms=1113.300000000745)
+2026-11-21 20:02:44,773 INFO    vv.functional: tests/functional/test_ts4_checkout.py::TestTS4Checkout::test_tc4_2_guest_cannot_open_checkout failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc4_2_guest_cannot_open_checkout.png
+2026-11-21 20:02:48,799 INFO    vv.utils.account_api: created test account vv-699ececc0ce4@example.com
+2026-11-21 20:02:55,024 INFO    vv.functional: test_tc4_3_delivery_address_is_users timing https://automationexercise.com/checkout Timing(ttfb_ms=279.19999999925494, dom_ready_ms=384.3999999985099, load_ms=577.6999999992549)
+2026-11-21 20:02:55,432 INFO    vv.utils.account_api: deleted test account vv-699ececc0ce4@example.com
+2026-11-21 20:02:59,051 INFO    vv.utils.account_api: created test account vv-32cd85f6aaf8@example.com
+2026-11-21 20:03:07,093 INFO    vv.functional: test_tc4_4_order_totals_add_up timing https://automationexercise.com/checkout Timing(ttfb_ms=306.1000000014901, dom_ready_ms=436.0, load_ms=644.3999999985099)
+2026-11-21 20:03:08,227 INFO    vv.utils.account_api: deleted test account vv-32cd85f6aaf8@example.com
+2026-11-21 20:03:12,416 INFO    vv.utils.account_api: created test account vv-a148b4155346@example.com
+2026-11-21 20:03:21,008 INFO    vv.functional: test_tc4_5_payment_requires_card timing https://automationexercise.com/payment Timing(ttfb_ms=282.0, dom_ready_ms=348.30000000074506, load_ms=351.3999999985099)
+2026-11-21 20:03:27,463 INFO    vv.utils.account_api: deleted test account vv-a148b4155346@example.com
+2026-11-21 20:03:31,682 INFO    vv.utils.account_api: created test account vv-4465eacffcc0@example.com
+2026-11-21 20:03:44,655 INFO    vv.functional: test_tc5_1_order_confirmed timing https://automationexercise.com/payment_done/500 Timing(ttfb_ms=2453.39999999851, dom_ready_ms=2495.89999999851, load_ms=2498.5)
+2026-11-21 20:03:45,986 INFO    vv.utils.account_api: deleted test account vv-4465eacffcc0@example.com
+2026-11-21 20:03:50,382 INFO    vv.utils.account_api: created test account vv-0763867efaac@example.com
+2026-11-21 20:04:01,283 INFO    vv.utils.account_api: deleted test account vv-0763867efaac@example.com
+2026-11-21 20:04:05,396 INFO    vv.utils.account_api: created test account vv-4cc1f8339a90@example.com
+2026-11-21 20:04:15,663 INFO    vv.functional: test_tc5_3_cart_empty_after_order timing https://automationexercise.com/view_cart Timing(ttfb_ms=276.9000000022352, dom_ready_ms=314.20000000298023, load_ms=321.1000000014901)
+2026-11-21 20:04:16,117 INFO    vv.utils.account_api: deleted test account vv-4cc1f8339a90@example.com
+2026-11-21 20:04:20,503 INFO    vv.functional: test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=449.0, dom_ready_ms=873.5, load_ms=1209.699999999255)
+2026-11-21 20:04:20,724 INFO    vv.functional: tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc5_4_no_confirmation_without_order.png
+2026-11-21 20:04:24,806 INFO    vv.utils.account_api: created test account vv-75ab72424bf8@example.com
+2026-11-21 20:04:37,960 INFO    vv.functional: test_tc5_5_continue_still_logged_in timing https://automationexercise.com/ Timing(ttfb_ms=542.8999999985099, dom_ready_ms=615.3999999985099, load_ms=2267.39999999851)
+2026-11-21 20:04:38,468 INFO    vv.utils.account_api: deleted test account vv-75ab72424bf8@example.com
+2026-11-23 16:19:20,619 INFO    vv.functional: test_tc1_1_register_new_user timing https://automationexercise.com/account_created Timing(ttfb_ms=4306.9000000059605, dom_ready_ms=4367.200000017881, load_ms=4368.9000000059605)
+2026-11-23 16:19:26,299 INFO    vv.utils.account_api: deleted test account vv-7b36c563327c@example.com
+2026-11-23 16:19:31,423 INFO    vv.utils.account_api: created test account vv-3f3b2dae2a02@example.com
+2026-11-23 16:19:41,700 INFO    vv.functional: test_tc1_2_valid_login timing https://automationexercise.com/ Timing(ttfb_ms=4889.0, dom_ready_ms=5079.0999999940395, load_ms=7908.299999982119)
+2026-11-23 16:19:44,125 INFO    vv.utils.account_api: deleted test account vv-3f3b2dae2a02@example.com
+2026-11-23 16:19:49,476 INFO    vv.utils.account_api: created test account vv-4d62d4880ef0@example.com
+2026-11-23 16:19:53,417 INFO    vv.functional: test_tc1_3_wrong_password_rejected timing https://automationexercise.com/login Timing(ttfb_ms=1131.0, dom_ready_ms=1200.0, load_ms=1201.300000011921)
+2026-11-23 16:19:54,935 INFO    vv.utils.account_api: deleted test account vv-4d62d4880ef0@example.com
+2026-11-23 16:19:59,549 INFO    vv.utils.account_api: created test account vv-e2256f50a877@example.com
+2026-11-23 16:20:02,406 INFO    vv.functional: test_tc1_4_duplicate_email_rejected timing https://automationexercise.com/signup Timing(ttfb_ms=1103.0999999940395, dom_ready_ms=1151.5999999940395, load_ms=1152.699999988079)
+2026-11-23 16:20:03,786 INFO    vv.utils.account_api: deleted test account vv-e2256f50a877@example.com
+2026-11-23 16:20:08,338 INFO    vv.utils.account_api: created test account vv-4f7f05ea8166@example.com
+2026-11-23 16:20:18,185 INFO    vv.functional: test_tc1_5_logout_ends_session timing https://automationexercise.com/login Timing(ttfb_ms=1857.300000011921, dom_ready_ms=1888.800000011921, load_ms=1890.800000011921)
+2026-11-23 16:20:18,632 INFO    vv.utils.account_api: deleted test account vv-4f7f05ea8166@example.com
+2026-11-23 16:20:32,989 INFO    vv.functional: test_tc2_1_search_jeans timing https://automationexercise.com/products?search=jeans Timing(ttfb_ms=1433.0, dom_ready_ms=1496.699999988079, load_ms=2962.9000000059605)
+2026-11-23 16:20:47,760 INFO    vv.functional: test_tc2_3_no_match_message timing https://automationexercise.com/products?search=xqzvwplkjh Timing(ttfb_ms=1608.199999988079, dom_ready_ms=1678.0, load_ms=1683.5)
+2026-11-23 16:20:48,497 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_3_no_match_message failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_3_no_match_message.png
+2026-11-23 16:21:00,508 INFO    vv.functional: test_tc2_4_category_women_dress timing https://automationexercise.com/category_products/1 Timing(ttfb_ms=2000.0, dom_ready_ms=2064.0, load_ms=3552.199999988079)
+2026-11-23 16:21:21,322 INFO    vv.functional: test_tc2_5_brand_polo timing https://automationexercise.com/brand_products/Polo Timing(ttfb_ms=1297.9000000059605, dom_ready_ms=1359.0, load_ms=3444.0)
+2026-11-23 16:21:50,704 INFO    vv.functional: test_tc3_1_add_one_item timing https://automationexercise.com/view_cart Timing(ttfb_ms=1686.5, dom_ready_ms=1750.7999999821186, load_ms=3552.7999999821186)
+2026-11-23 16:22:03,350 INFO    vv.functional: test_tc3_2_add_same_item_twice timing https://automationexercise.com/view_cart Timing(ttfb_ms=987.8999999761581, dom_ready_ms=1053.0999999940395, load_ms=2524.5)
+2026-11-23 16:22:15,638 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_3_quantity_zero_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_3_quantity_zero_rejected.png
+2026-11-23 16:22:27,274 INFO    vv.functional: test_tc3_4_negative_quantity_rejected timing https://automationexercise.com/view_cart Timing(ttfb_ms=1377.5, dom_ready_ms=1437.7999999821186, load_ms=2311.0)
+2026-11-23 16:22:27,638 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_4_negative_quantity_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_4_negative_quantity_rejected.png
+2026-11-23 16:22:58,194 INFO    vv.functional: test_tc4_2_guest_cannot_open_checkout timing https://automationexercise.com/checkout Timing(ttfb_ms=740.7000000178814, dom_ready_ms=2470.100000023842, load_ms=2471.2000000178814)
+2026-11-23 16:22:58,483 INFO    vv.functional: tests/functional/test_ts4_checkout.py::TestTS4Checkout::test_tc4_2_guest_cannot_open_checkout failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc4_2_guest_cannot_open_checkout.png
+2026-11-23 16:23:03,449 INFO    vv.utils.account_api: created test account vv-0abcdc3ca823@example.com
+2026-11-23 16:23:26,430 INFO    vv.functional: test_tc4_3_delivery_address_is_users timing https://automationexercise.com/checkout Timing(ttfb_ms=2057.199999988079, dom_ready_ms=2234.9000000059605, load_ms=2872.0999999940395)
+2026-11-23 16:23:29,008 INFO    vv.utils.account_api: deleted test account vv-0abcdc3ca823@example.com
+2026-11-23 16:23:33,710 INFO    vv.utils.account_api: created test account vv-67a69638a642@example.com
+2026-11-23 16:23:56,627 INFO    vv.functional: test_tc4_4_order_totals_add_up timing https://automationexercise.com/checkout Timing(ttfb_ms=1197.199999988079, dom_ready_ms=1465.5, load_ms=2607.5)
+2026-11-23 16:23:59,160 INFO    vv.utils.account_api: deleted test account vv-67a69638a642@example.com
+2026-11-23 16:24:03,370 INFO    vv.utils.account_api: created test account vv-2defb4e723ee@example.com
+2026-11-23 16:24:23,138 INFO    vv.functional: test_tc4_5_payment_requires_card timing https://automationexercise.com/payment Timing(ttfb_ms=1394.2999999821186, dom_ready_ms=1431.5, load_ms=1433.5999999940395)
+2026-11-23 16:24:29,936 INFO    vv.utils.account_api: deleted test account vv-2defb4e723ee@example.com
+2026-11-23 16:24:35,229 INFO    vv.utils.account_api: created test account vv-7ada1509e930@example.com
+2026-11-23 16:25:00,371 INFO    vv.functional: test_tc5_1_order_confirmed timing https://automationexercise.com/payment_done/500 Timing(ttfb_ms=2188.800000011921, dom_ready_ms=2226.0999999940395, load_ms=2226.9000000059605)
+2026-11-23 16:25:02,277 INFO    vv.utils.account_api: deleted test account vv-7ada1509e930@example.com
+2026-11-23 16:25:07,554 INFO    vv.utils.account_api: created test account vv-e835b853fb47@example.com
+2026-11-23 16:25:50,948 INFO    vv.utils.account_api: deleted test account vv-e835b853fb47@example.com
+2026-11-23 16:25:56,213 INFO    vv.utils.account_api: created test account vv-103b19e2c726@example.com
+2026-11-23 16:26:25,186 INFO    vv.functional: test_tc5_3_cart_empty_after_order timing https://automationexercise.com/view_cart Timing(ttfb_ms=1004.3000000119209, dom_ready_ms=1102.5999999940395, load_ms=1107.0999999940395)
+2026-11-23 16:26:26,635 INFO    vv.utils.account_api: deleted test account vv-103b19e2c726@example.com
+2026-11-23 16:26:33,281 INFO    vv.functional: test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=2414.0, dom_ready_ms=2798.4000000059605, load_ms=3073.4000000059605)
+2026-11-23 16:26:33,633 INFO    vv.functional: tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc5_4_no_confirmation_without_order.png
+2026-11-23 16:26:39,474 INFO    vv.utils.account_api: created test account vv-4dad60d50d72@example.com
+2026-11-23 16:27:12,046 INFO    vv.functional: test_tc5_5_continue_still_logged_in timing https://automationexercise.com/ Timing(ttfb_ms=846.0, dom_ready_ms=924.0, load_ms=5288.299999982119)
+2026-11-23 16:27:13,632 INFO    vv.utils.account_api: deleted test account vv-4dad60d50d72@example.com
+2026-11-23 16:37:45,094 INFO    vv.functional: test_tc1_1_register_new_user timing https://automationexercise.com/account_created Timing(ttfb_ms=5695.0999999940395, dom_ready_ms=5813.5, load_ms=5817.800000011921)
+2026-11-23 16:37:56,256 INFO    vv.utils.account_api: deleted test account vv-260a04d344b3@example.com
+2026-11-23 16:38:01,985 INFO    vv.utils.account_api: created test account vv-44be69e2f6bd@example.com
+2026-11-23 16:38:06,009 INFO    vv.utils.account_api: deleted test account vv-44be69e2f6bd@example.com
+2026-11-23 16:38:18,850 INFO    vv.utils.account_api: created test account vv-de1d76c6bda6@example.com
+2026-11-23 16:38:23,421 INFO    vv.functional: test_tc1_3_wrong_password_rejected timing https://automationexercise.com/login Timing(ttfb_ms=1634.9000000059605, dom_ready_ms=1725.0999999940395, load_ms=1726.4000000059605)
+2026-11-23 16:38:25,401 INFO    vv.utils.account_api: deleted test account vv-de1d76c6bda6@example.com
+2026-11-23 16:38:30,676 INFO    vv.utils.account_api: created test account vv-f279ff28d2df@example.com
+2026-11-23 16:38:34,586 INFO    vv.functional: test_tc1_4_duplicate_email_rejected timing https://automationexercise.com/signup Timing(ttfb_ms=1203.300000011921, dom_ready_ms=1317.0999999940395, load_ms=1318.4000000059605)
+2026-11-23 16:38:36,163 INFO    vv.utils.account_api: deleted test account vv-f279ff28d2df@example.com
+2026-11-23 16:38:56,792 INFO    vv.functional: test_tc2_1_search_jeans timing https://automationexercise.com/products?search=jeans Timing(ttfb_ms=2085.4000000059605, dom_ready_ms=2173.0, load_ms=3967.2000000178814)
+2026-11-23 16:39:12,729 INFO    vv.functional: test_tc2_2_search_top timing https://automationexercise.com/products?search=top Timing(ttfb_ms=2249.7999999821186, dom_ready_ms=2339.399999976158, load_ms=4047.0999999940395)
+2026-11-23 16:39:15,555 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_2_search_top failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_2_search_top.png
+2026-11-23 16:39:50,894 INFO    vv.functional: test_tc2_4_category_women_dress timing https://automationexercise.com/category_products/1 Timing(ttfb_ms=1703.3999999761581, dom_ready_ms=1860.699999988079, load_ms=2952.0999999940395)
+2026-11-23 16:40:12,098 INFO    vv.functional: test_tc2_5_brand_polo timing https://automationexercise.com/brand_products/Polo Timing(ttfb_ms=897.0999999940395, dom_ready_ms=1061.8999999761581, load_ms=3030.7999999821186)
+2026-11-23 16:41:02,712 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_5_brand_polo failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_5_brand_polo.png
+2026-11-23 16:41:20,322 INFO    vv.functional: test_tc3_1_add_one_item timing https://automationexercise.com/view_cart Timing(ttfb_ms=2831.5999999940395, dom_ready_ms=2933.5, load_ms=5102.399999976158)
+2026-11-23 16:41:44,501 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_2_add_same_item_twice failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_2_add_same_item_twice.png
+2026-11-23 16:41:58,662 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_3_quantity_zero_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_3_quantity_zero_rejected.png
+2026-11-23 16:42:12,606 INFO    vv.functional: test_tc3_4_negative_quantity_rejected timing https://automationexercise.com/view_cart Timing(ttfb_ms=1858.300000011921, dom_ready_ms=1963.0, load_ms=3151.5)
+2026-11-23 16:42:13,169 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_4_negative_quantity_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_4_negative_quantity_rejected.png
+2026-11-23 16:42:58,109 INFO    vv.functional: test_tc4_2_guest_cannot_open_checkout timing https://automationexercise.com/checkout Timing(ttfb_ms=1115.5, dom_ready_ms=3299.7999999821186, load_ms=3300.5999999940395)
+2026-11-23 16:42:58,515 INFO    vv.functional: tests/functional/test_ts4_checkout.py::TestTS4Checkout::test_tc4_2_guest_cannot_open_checkout failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc4_2_guest_cannot_open_checkout.png
+2026-11-23 16:43:04,460 INFO    vv.utils.account_api: created test account vv-02f8c724e99c@example.com
+2026-11-23 16:43:29,169 INFO    vv.functional: test_tc4_3_delivery_address_is_users timing https://automationexercise.com/checkout Timing(ttfb_ms=1325.1000000238419, dom_ready_ms=1450.7000000178814, load_ms=2348.300000011921)
+2026-11-23 16:43:31,191 INFO    vv.utils.account_api: deleted test account vv-02f8c724e99c@example.com
+2026-11-23 16:43:42,080 INFO    vv.utils.account_api: created test account vv-70970d088596@example.com
+2026-11-23 16:44:01,756 INFO    vv.functional: test_tc4_5_payment_requires_card timing https://automationexercise.com/payment Timing(ttfb_ms=526.2000000178814, dom_ready_ms=610.7000000178814, load_ms=618.0999999940395)
+2026-11-23 16:44:09,164 INFO    vv.utils.account_api: deleted test account vv-70970d088596@example.com
+2026-11-23 16:44:14,140 INFO    vv.utils.account_api: created test account vv-5af963272e90@example.com
+2026-11-23 16:44:40,286 INFO    vv.functional: test_tc5_1_order_confirmed timing https://automationexercise.com/payment_done/500 Timing(ttfb_ms=4372.9000000059605, dom_ready_ms=4472.0999999940395, load_ms=4477.9000000059605)
+2026-11-23 16:44:42,119 INFO    vv.utils.account_api: deleted test account vv-5af963272e90@example.com
+2026-11-23 16:44:47,732 INFO    vv.utils.account_api: created test account vv-03660d3ad14f@example.com
+2026-11-23 16:45:13,350 ERROR   vv.functional: could not delete test account vv-03660d3ad14f@example.com
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\tests\functional\conftest.py", line 50, in user
+    delete_account(u)
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 105, in delete_account
+    _call(
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 67, in _call
+    raise SiteUnavailableError(f"{method} {path}: HTTP {resp.status_code}")
+vv.utils.account_api.SiteUnavailableError: DELETE /api/deleteAccount: HTTP 503
+2026-11-23 16:45:19,490 INFO    vv.utils.account_api: created test account vv-da57bfc0a0d5@example.com
+2026-11-23 16:45:56,988 INFO    vv.functional: test_tc5_3_cart_empty_after_order timing https://automationexercise.com/view_cart Timing(ttfb_ms=857.3000000119209, dom_ready_ms=951.3000000119209, load_ms=968.3000000119209)
+2026-11-23 16:45:58,197 INFO    vv.utils.account_api: deleted test account vv-da57bfc0a0d5@example.com
+2026-11-23 16:46:06,177 INFO    vv.functional: test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=1982.0999999940395, dom_ready_ms=2449.199999988079, load_ms=3484.0999999940395)
+2026-11-23 16:46:06,706 INFO    vv.functional: tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc5_4_no_confirmation_without_order.png
+2026-11-23 16:46:12,076 INFO    vv.utils.account_api: created test account vv-58f10bb07931@example.com
+2026-11-23 16:46:46,985 INFO    vv.functional: test_tc5_5_continue_still_logged_in timing https://automationexercise.com/ Timing(ttfb_ms=1529.0, dom_ready_ms=1696.0, load_ms=7204.100000023842)
+2026-11-23 16:46:49,182 INFO    vv.utils.account_api: deleted test account vv-58f10bb07931@example.com
+2026-11-23 17:56:58,006 INFO    vv.functional: test_tc3_2_add_same_item_twice timing https://automationexercise.com/view_cart Timing(ttfb_ms=1141.300000011921, dom_ready_ms=1200.5999999940395, load_ms=2259.300000011921)
+2026-11-23 20:12:20,621 INFO    vv.functional: no account to delete for vv-06ef3cb407b7@example.com
+2026-11-23 20:12:28,000 INFO    vv.utils.account_api: created test account vv-c6dfbfd0a58c@example.com
+2026-11-23 20:12:38,480 ERROR   vv.functional: could not delete test account vv-c6dfbfd0a58c@example.com
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\tests\functional\conftest.py", line 50, in user
+    delete_account(u)
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 105, in delete_account
+    _call(
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 67, in _call
+    raise SiteUnavailableError(f"{method} {path}: HTTP {resp.status_code}")
+vv.utils.account_api.SiteUnavailableError: DELETE /api/deleteAccount: HTTP 503
+2026-11-23 20:12:45,221 INFO    vv.utils.account_api: created test account vv-d9ff325970cb@example.com
+2026-11-23 20:12:53,096 INFO    vv.utils.account_api: deleted test account vv-d9ff325970cb@example.com
+2026-11-23 20:13:05,479 INFO    vv.utils.account_api: created test account vv-94fb18034397@example.com
+2026-11-23 20:13:26,353 ERROR   vv.functional: could not delete test account vv-94fb18034397@example.com
+Traceback (most recent call last):
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\tests\functional\conftest.py", line 50, in user
+    delete_account(u)
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 105, in delete_account
+    _call(
+  File "C:\Users\DELL\Desktop\ecommerce-test-automation\src\vv\utils\account_api.py", line 67, in _call
+    raise SiteUnavailableError(f"{method} {path}: HTTP {resp.status_code}")
+vv.utils.account_api.SiteUnavailableError: DELETE /api/deleteAccount: HTTP 503
+2026-11-23 20:13:45,563 INFO    vv.functional: test_tc2_1_search_jeans timing https://automationexercise.com/products?search=jeans Timing(ttfb_ms=2844.0, dom_ready_ms=2911.600000023842, load_ms=6831.4000000059605)
+2026-11-23 20:15:51,574 INFO    vv.utils.account_api: created test account vv-fe6830f6f2b5@example.com
+2026-11-23 20:16:30,186 INFO    vv.utils.account_api: deleted test account vv-fe6830f6f2b5@example.com
+2026-11-23 20:16:34,673 INFO    vv.utils.account_api: created test account vv-e8d43fc5c935@example.com
+2026-11-23 20:16:48,116 INFO    vv.functional: test_tc4_5_payment_requires_card timing https://automationexercise.com/payment Timing(ttfb_ms=381.2999999821186, dom_ready_ms=445.39999997615814, load_ms=449.5)
+2026-11-23 20:16:54,645 INFO    vv.utils.account_api: deleted test account vv-e8d43fc5c935@example.com
+2026-11-23 20:16:59,058 INFO    vv.utils.account_api: created test account vv-5ade17585d92@example.com
+2026-11-23 20:17:10,455 INFO    vv.functional: test_tc5_1_order_confirmed timing https://automationexercise.com/payment_done/500 Timing(ttfb_ms=1679.5999999940395, dom_ready_ms=1761.5999999940395, load_ms=1763.0999999940395)
+2026-11-23 20:17:11,652 INFO    vv.utils.account_api: deleted test account vv-5ade17585d92@example.com
+2026-11-23 20:17:16,050 INFO    vv.utils.account_api: created test account vv-4faf0e1d686c@example.com
+2026-11-23 20:17:31,313 INFO    vv.utils.account_api: deleted test account vv-4faf0e1d686c@example.com
+2026-11-23 20:17:35,817 INFO    vv.utils.account_api: created test account vv-f81d2fd0bfab@example.com
+2026-11-23 20:17:48,135 INFO    vv.functional: test_tc5_3_cart_empty_after_order timing https://automationexercise.com/view_cart Timing(ttfb_ms=266.2000000178814, dom_ready_ms=317.59999999403954, load_ms=325.09999999403954)
+2026-11-23 20:17:49,338 INFO    vv.utils.account_api: deleted test account vv-f81d2fd0bfab@example.com
+2026-11-23 20:17:54,286 INFO    vv.functional: test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=871.5, dom_ready_ms=1259.7999999821186, load_ms=1473.2999999821186)
+2026-11-23 20:17:55,600 INFO    vv.functional: tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc5_4_no_confirmation_without_order.png
+2026-11-23 20:17:59,986 INFO    vv.utils.account_api: created test account vv-36f80a2f04e3@example.com
+2026-11-23 20:18:12,962 INFO    vv.functional: test_tc5_5_continue_still_logged_in timing https://automationexercise.com/ Timing(ttfb_ms=380.7999999821186, dom_ready_ms=473.0, load_ms=1518.5)
+2026-11-23 20:18:14,006 INFO    vv.utils.account_api: deleted test account vv-36f80a2f04e3@example.com
+2026-11-25 21:44:52,401 INFO    vv.functional: test_tc1_1_register_new_user timing https://automationexercise.com/account_created Timing(ttfb_ms=1243.5, dom_ready_ms=1303.6000000238419, load_ms=1305.699999988079)
+2026-11-25 21:44:58,007 INFO    vv.utils.account_api: deleted test account vv-32e37e59138a@example.com
+2026-11-25 21:45:02,511 INFO    vv.utils.account_api: created test account vv-f4a2f9869bf1@example.com
+2026-11-25 21:45:09,125 INFO    vv.functional: test_tc1_2_valid_login timing https://automationexercise.com/ Timing(ttfb_ms=1083.5, dom_ready_ms=1407.800000011921, load_ms=4897.600000023842)
+2026-11-25 21:45:09,759 INFO    vv.utils.account_api: deleted test account vv-f4a2f9869bf1@example.com
+2026-11-25 21:45:14,365 INFO    vv.utils.account_api: created test account vv-acfbfbf57e1d@example.com
+2026-11-25 21:45:17,682 INFO    vv.functional: test_tc1_3_wrong_password_rejected timing https://automationexercise.com/login Timing(ttfb_ms=349.80000001192093, dom_ready_ms=429.80000001192093, load_ms=430.89999997615814)
+2026-11-25 21:45:18,878 INFO    vv.utils.account_api: deleted test account vv-acfbfbf57e1d@example.com
+2026-11-25 21:45:23,633 INFO    vv.utils.account_api: created test account vv-2cc2fac456c7@example.com
+2026-11-25 21:45:26,726 INFO    vv.functional: test_tc1_4_duplicate_email_rejected timing https://automationexercise.com/signup Timing(ttfb_ms=451.7999999523163, dom_ready_ms=546.5999999642372, load_ms=547.7999999523163)
+2026-11-25 21:45:27,487 INFO    vv.utils.account_api: deleted test account vv-2cc2fac456c7@example.com
+2026-11-25 21:45:31,573 INFO    vv.utils.account_api: created test account vv-8119e027ec3c@example.com
+2026-11-25 21:45:41,020 INFO    vv.functional: test_tc1_5_logout_ends_session timing https://automationexercise.com/login Timing(ttfb_ms=846.0, dom_ready_ms=958.8999999761581, load_ms=966.2999999523163)
+2026-11-25 21:45:42,215 INFO    vv.utils.account_api: deleted test account vv-8119e027ec3c@example.com
+2026-11-25 21:45:53,559 INFO    vv.functional: test_tc2_1_search_jeans timing https://automationexercise.com/products?search=jeans Timing(ttfb_ms=384.89999997615814, dom_ready_ms=569.6999999880791, load_ms=1197.8999999761581)
+2026-11-25 21:46:01,165 INFO    vv.functional: test_tc2_2_search_top timing https://automationexercise.com/products?search=top Timing(ttfb_ms=322.19999998807907, dom_ready_ms=407.60000002384186, load_ms=1264.9000000357628)
+2026-11-25 21:46:03,583 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_2_search_top failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_2_search_top.png
+2026-11-25 21:46:14,545 INFO    vv.functional: test_tc2_3_no_match_message timing https://automationexercise.com/products?search=xqzvwplkjh Timing(ttfb_ms=307.10000002384186, dom_ready_ms=435.19999998807907, load_ms=441.30000001192093)
+2026-11-25 21:46:15,251 INFO    vv.functional: tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_3_no_match_message failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc2_3_no_match_message.png
+2026-11-25 21:46:24,194 INFO    vv.functional: test_tc2_4_category_women_dress timing https://automationexercise.com/category_products/1 Timing(ttfb_ms=416.0, dom_ready_ms=576.8999999761581, load_ms=893.5999999642372)
+2026-11-25 21:46:53,490 INFO    vv.functional: test_tc2_5_brand_polo timing https://automationexercise.com/brand_products/Polo Timing(ttfb_ms=418.60000002384186, dom_ready_ms=598.1999999880791, load_ms=1217.199999988079)
+2026-11-25 21:47:08,047 INFO    vv.functional: test_tc3_1_add_one_item timing https://automationexercise.com/view_cart Timing(ttfb_ms=370.60000002384186, dom_ready_ms=551.0, load_ms=819.3000000119209)
+2026-11-25 21:47:17,208 INFO    vv.functional: test_tc3_2_add_same_item_twice timing https://automationexercise.com/view_cart Timing(ttfb_ms=302.80000001192093, dom_ready_ms=531.9000000357628, load_ms=764.8000000119209)
+2026-11-25 21:47:26,238 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_3_quantity_zero_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_3_quantity_zero_rejected.png
+2026-11-25 21:47:34,394 INFO    vv.functional: test_tc3_4_negative_quantity_rejected timing https://automationexercise.com/view_cart Timing(ttfb_ms=374.69999998807907, dom_ready_ms=475.89999997615814, load_ms=758.1999999880791)
+2026-11-25 21:47:35,101 INFO    vv.functional: tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_4_negative_quantity_rejected failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc3_4_negative_quantity_rejected.png
+2026-11-25 21:48:00,021 INFO    vv.functional: test_tc4_2_guest_cannot_open_checkout timing https://automationexercise.com/checkout Timing(ttfb_ms=299.69999998807907, dom_ready_ms=1358.2999999523163, load_ms=1359.5)
+2026-11-25 21:48:00,475 INFO    vv.functional: tests/functional/test_ts4_checkout.py::TestTS4Checkout::test_tc4_2_guest_cannot_open_checkout failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc4_2_guest_cannot_open_checkout.png
+2026-11-25 21:48:05,124 INFO    vv.utils.account_api: created test account vv-a21b2fa5aea1@example.com
+2026-11-25 21:48:16,780 INFO    vv.functional: test_tc4_3_delivery_address_is_users timing https://automationexercise.com/checkout Timing(ttfb_ms=367.69999998807907, dom_ready_ms=528.0, load_ms=739.5999999642372)
+2026-11-25 21:48:17,864 INFO    vv.utils.account_api: deleted test account vv-a21b2fa5aea1@example.com
+2026-11-25 21:48:22,587 INFO    vv.utils.account_api: created test account vv-5a60ee1eca9b@example.com
+2026-11-25 21:48:35,650 INFO    vv.functional: test_tc4_4_order_totals_add_up timing https://automationexercise.com/checkout Timing(ttfb_ms=314.0999999642372, dom_ready_ms=455.0, load_ms=709.3999999761581)
+2026-11-25 21:48:37,011 INFO    vv.utils.account_api: deleted test account vv-5a60ee1eca9b@example.com
+2026-11-25 21:48:41,607 INFO    vv.utils.account_api: created test account vv-a984e3653ab3@example.com
+2026-11-25 21:48:54,177 INFO    vv.functional: test_tc4_5_payment_requires_card timing https://automationexercise.com/payment Timing(ttfb_ms=308.9000000357628, dom_ready_ms=432.60000002384186, load_ms=437.0)
+2026-11-25 21:49:00,848 INFO    vv.utils.account_api: deleted test account vv-a984e3653ab3@example.com
+2026-11-25 21:49:05,067 INFO    vv.utils.account_api: created test account vv-54ce01d80387@example.com
+2026-11-25 21:49:21,414 INFO    vv.functional: test_tc5_1_order_confirmed timing https://automationexercise.com/payment_done/500 Timing(ttfb_ms=1946.8999999761581, dom_ready_ms=2092.800000011921, load_ms=2097.300000011921)
+2026-11-25 21:49:22,071 INFO    vv.utils.account_api: deleted test account vv-54ce01d80387@example.com
+2026-11-25 21:49:36,826 INFO    vv.utils.account_api: created test account vv-9ed9f0b794cb@example.com
+2026-11-25 21:49:53,230 INFO    vv.utils.account_api: deleted test account vv-9ed9f0b794cb@example.com
+2026-11-25 21:49:58,067 INFO    vv.utils.account_api: created test account vv-4332dff7b06c@example.com
+2026-11-25 21:50:15,038 INFO    vv.functional: test_tc5_3_cart_empty_after_order timing https://automationexercise.com/view_cart Timing(ttfb_ms=334.80000001192093, dom_ready_ms=445.69999998807907, load_ms=449.39999997615814)
+2026-11-25 21:50:16,146 INFO    vv.utils.account_api: deleted test account vv-4332dff7b06c@example.com
+2026-11-25 21:50:21,647 INFO    vv.functional: test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=1043.4000000357628, dom_ready_ms=1466.800000011921, load_ms=1772.1000000238419)
+2026-11-25 21:50:21,971 INFO    vv.functional: tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order failed; screenshot C:\Users\DELL\Desktop\ecommerce-test-automation\reports\screenshots\test_tc5_4_no_confirmation_without_order.png
+2026-11-25 21:50:26,694 INFO    vv.utils.account_api: created test account vv-95fd9d9ed917@example.com
+2026-11-25 21:50:49,775 INFO    vv.functional: test_tc5_5_continue_still_logged_in timing https://automationexercise.com/ Timing(ttfb_ms=338.5999999642372, dom_ready_ms=544.7999999523163, load_ms=5447.299999952316)
+2026-11-25 21:50:50,925 INFO    vv.utils.account_api: deleted test account vv-95fd9d9ed917@example.com

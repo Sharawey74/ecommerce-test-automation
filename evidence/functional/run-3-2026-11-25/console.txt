@@ -1,0 +1,270 @@
+PS C:\Users\DELL\Desktop\ecommerce-test-automation\scripts> ./run.ps1
+
+==============================================================================
+ [1/4] Unit self-tests (framework checks on local pages, no site traffic)
+==============================================================================
+  37 tests collected
+
+  test_guard.py
+  PASS test_unavailable_reason[200-Automation Exercise-Home Pr...     0.28 s
+  PASS test_unavailable_reason[0-Local page-hello-None]               0.00 s
+  PASS test_unavailable_reason[503-Service Unavailable-busy-HT...     0.00 s
+  PASS test_unavailable_reason[500---HTTP 500]                        0.00 s
+  PASS test_unavailable_reason[0-503 Service Temporarily Unava...     0.00 s
+  PASS test_unavailable_reason[0---blank page]                        0.00 s
+  PASS test_unavailable_reason[200-   -\n-blank page]                 0.00 s
+  PASS test_unavailable_reason[404-Not found-missing-None]            0.00 s
+  PASS test_guard_passes_a_normal_page                               15.94 s
+  PASS test_guard_skips_on_http_503                                   3.82 s
+  PASS test_guard_skips_on_blank_page                                 3.71 s
+  PASS test_no_answer_reason[statuses0-no answer]                     0.00 s
+  PASS test_no_answer_reason[statuses1-HTTP 503]                      0.01 s
+  PASS test_no_answer_reason[statuses2-HTTP 502]                      0.00 s
+  PASS test_no_answer_reason[statuses3-None]                          0.00 s
+  PASS test_no_answer_reason[statuses4-None]                          0.00 s
+  PASS test_skip_if_unanswered_reads_ajax_status                      4.40 s
+  PASS test_skip_if_server_error_ignores_a_call_never_sent            4.80 s
+
+  test_jtl.py
+  PASS test_percentile_nearest_rank[values0-95-0.0]                   0.00 s
+  PASS test_percentile_nearest_rank[values1-95-5.0]                   0.00 s
+  PASS test_percentile_nearest_rank[values2-95-95.0]                  0.00 s
+  PASS test_percentile_nearest_rank[values3-50-2.0]                   0.00 s
+  PASS test_by_label_counts_errors_and_skips_subresults               0.01 s
+  PASS test_by_step_orders_steps_and_finds_first_breach               0.00 s
+
+  test_page_timer.py
+  PASS test_read_timing_orders_milestones                             3.67 s
+
+  test_timing_log.py
+  PASS test_first_row_writes_header                                   0.01 s
+  PASS test_later_rows_append_without_header                          0.01 s
+  PASS test_empty_file_gets_header                                    0.01 s
+  PASS test_run_id_is_sortable_timestamp                              0.00 s
+
+  test_timing_report.py
+  PASS test_verdict_boundaries[500-good]                              0.00 s
+  PASS test_verdict_boundaries[800-good]                              0.00 s
+  PASS test_verdict_boundaries[801-needs improvement]                 0.00 s
+  PASS test_verdict_boundaries[1800-needs improvement]                0.00 s
+  PASS test_verdict_boundaries[1801-poor]                             0.00 s
+  PASS test_median_over_runs_and_last_row_per_run                     0.01 s
+  PASS test_only_last_run_of_each_day_counts                          0.01 s
+  PASS test_overall_is_worst_metric_and_tcs_sorted                    0.01 s
+
+37 passed in 37.02s
+
+==============================================================================
+ [2/4] Unit test summary
+==============================================================================
+
+  Module                             Tests   Pass   Fail   Skip       Time
+------------------------------------------------------------------------------
+  test_guard                            18     18      0      0     33.0 s
+  test_jtl                               6      6      0      0      0.0 s
+  test_page_timer                        1      1      0      0      3.7 s
+  test_timing_log                        4      4      0      0      0.0 s
+  test_timing_report                     8      8      0      0      0.0 s
+------------------------------------------------------------------------------
+  Unit tests: 37 executed | 37 passed | 0 failed | 0 skipped | 36.7 s
+
+==============================================================================
+ [3/4] Functional suite (automationexercise.com, 25 TCs in 5 scenarios, one at a time)
+==============================================================================
+  25 tests collected
+
+  TS1 Login and account
+  PASS TC1.1  register new user                                      16.70 s
+  PASS TC1.2  valid login                                            11.79 s
+  PASS TC1.3  wrong password rejected                                 9.08 s
+  PASS TC1.4  duplicate email rejected                                8.75 s
+  PASS TC1.5  logout ends session                                    14.69 s
+
+  TS2 Product search and filter
+  PASS TC2.1  search jeans                                           11.54 s
+  FAIL TC2.2  search top                                              8.81 s
+         -> AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda ...
+  FAIL TC2.3  no match message                                       10.86 s
+         -> AssertionError: no 'no results' message (text: '')
+  PASS TC2.4  category women dress                                   12.80 s
+  PASS TC2.5  brand polo                                             32.09 s
+
+  TS3 Cart
+  PASS TC3.1  add one item                                            8.37 s
+  PASS TC3.2  add same item twice                                     9.12 s
+  FAIL TC3.3  quantity zero rejected                                  8.23 s
+         -> AssertionError: quantity 0 was accepted (modal: '\ue876\nAdded!\nYo...
+  FAIL TC3.4  negative quantity rejected                              8.48 s
+         -> AssertionError: cart shows invalid rows: [CartRow(product_id=1, nam...
+  PASS TC3.5  remove item                                             8.39 s
+
+  TS4 Checkout
+  PASS TC4.1  guest checkout asks to log in                           7.05 s
+  FAIL TC4.2  guest cannot open checkout                              9.46 s
+         -> AssertionError: guest sees the checkout page at /checkout with 'Pla...
+  PASS TC4.3  delivery address is users                              17.35 s
+  PASS TC4.4  order totals add up                                    19.16 s
+  PASS TC4.5  payment requires card                                  23.92 s
+
+  TS5 Order confirmation
+  PASS TC5.1  order confirmed                                        21.14 s
+  PASS TC5.2  invoice download                                       31.21 s
+  PASS TC5.3  cart empty after order                                 22.79 s
+  FAIL TC5.4  no confirmation without order                           5.54 s
+         -> AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 witho...
+  PASS TC5.5  continue still logged in                               28.92 s
+
+============================================================= FAILURES =============================================================
+____________________________________________ TestTS2SearchFilter.test_tc2_2_search_top _____________________________________________
+tests\functional\test_ts2_search_filter.py:49: in test_tc2_2_search_top
+    self._search(driver, page_timing, "TC2.2", "top")
+tests\functional\test_ts2_search_filter.py:31: in _search
+    assert not misses, f"{len(misses)} of {len(names)} names lack {keyword!r}: {misses}"
+E   AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']
+E   assert not ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']
+-------------------------------------------------------- Captured log call ---------------------------------------------------------
+INFO     vv.functional:conftest.py:99 test_tc2_2_search_top timing https://automationexercise.com/products?search=top Timing(ttfb_ms=322.19999998807907, dom_ready_ms=407.60000002384186, load_ms=1264.9000000357628)
+_________________________________________ TestTS2SearchFilter.test_tc2_3_no_match_message __________________________________________
+tests\functional\test_ts2_search_filter.py:65: in test_tc2_3_no_match_message
+    assert NO_MATCH_MESSAGE.search(message), f"no 'no results' message (text: {message!r})"
+E   AssertionError: no 'no results' message (text: '')
+E   assert None
+E    +  where None = <built-in method search of re.Pattern object at 0x0000022F97C84AE0>('')
+E    +    where <built-in method search of re.Pattern object at 0x0000022F97C84AE0> = re.compile('\\bno\\b.*\\b(products?|results?|match)|not found|nothing', re.IGNORECASE).search
+-------------------------------------------------------- Captured log call ---------------------------------------------------------
+INFO     vv.functional:conftest.py:99 test_tc2_3_no_match_message timing https://automationexercise.com/products?search=xqzvwplkjh Timing(ttfb_ms=307.10000002384186, dom_ready_ms=435.19999998807907, load_ms=441.30000001192093)
+__________________________________________ TestTS3Cart.test_tc3_3_quantity_zero_rejected ___________________________________________
+tests\functional\test_ts3_cart.py:64: in test_tc3_3_quantity_zero_rejected
+    assert not [r for r in rows if r.product_id == 1], (
+E   AssertionError: quantity 0 was accepted (modal: '\ue876\nAdded!\nYour product has been added to cart.\nView Cart\nContinue Shopping'); cart: [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]
+E   assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=0, total=0)]
+________________________________________ TestTS3Cart.test_tc3_4_negative_quantity_rejected _________________________________________
+tests\functional\test_ts3_cart.py:84: in test_tc3_4_negative_quantity_rejected
+    assert not bad, f"cart shows invalid rows: {bad}"
+E   AssertionError: cart shows invalid rows: [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]
+E   assert not [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]
+-------------------------------------------------------- Captured log call ---------------------------------------------------------
+INFO     vv.functional:conftest.py:99 test_tc3_4_negative_quantity_rejected timing https://automationexercise.com/view_cart Timing(ttfb_ms=374.69999998807907, dom_ready_ms=475.89999997615814, load_ms=758.1999999880791)
+______________________________________ TestTS4Checkout.test_tc4_2_guest_cannot_open_checkout _______________________________________
+tests\functional\test_ts4_checkout.py:44: in test_tc4_2_guest_cannot_open_checkout
+    assert page.path.startswith("/login") or not page.is_present(page.PLACE_ORDER), (
+E   AssertionError: guest sees the checkout page at /checkout with 'Place Order'
+E   assert (False or not True)
+E    +  where False = <built-in method startswith of str object at 0x0000022F9A61C270>('/login')
+E    +    where <built-in method startswith of str object at 0x0000022F9A61C270> = '/checkout'.startswith
+E    +      where '/checkout' = <vv.pages.checkout_page.CheckoutPage object at 0x0000022F9A5CD5A0>.path
+E    +  and   True = is_present(('css selector', "a[href='/payment']"))
+E    +    where is_present = <vv.pages.checkout_page.CheckoutPage object at 0x0000022F9A5CD5A0>.is_present
+E    +    and   ('css selector', "a[href='/payment']") = <vv.pages.checkout_page.CheckoutPage object at 0x0000022F9A5CD5A0>.PLACE_ORDER
+-------------------------------------------------------- Captured log call ---------------------------------------------------------
+INFO     vv.functional:conftest.py:99 test_tc4_2_guest_cannot_open_checkout timing https://automationexercise.com/checkout Timing(ttfb_ms=299.69999998807907, dom_ready_ms=1358.2999999523163, load_ms=1359.5)
+________________________________ TestTS5OrderConfirmation.test_tc5_4_no_confirmation_without_order _________________________________
+tests\functional\test_ts5_order_confirmation.py:85: in test_tc5_4_no_confirmation_without_order
+    assert heading is None, f"guest sees {heading!r} at {page.path} without an order"
+E   AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 without an order
+E   assert 'ORDER PLACED!' is None
+-------------------------------------------------------- Captured log call ---------------------------------------------------------
+INFO     vv.functional:conftest.py:99 test_tc5_4_no_confirmation_without_order timing https://automationexercise.com/payment_done/0 Timing(ttfb_ms=1043.4000000357628, dom_ready_ms=1466.800000011921, load_ms=1772.1000000238419)
+-------------- Generated html report: file:///C:/Users/DELL/Desktop/ecommerce-test-automation/reports/functional.html --------------
+===================================================== short test summary info ======================================================
+FAILED tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_2_search_top - AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda Shirt', 'Colour Blocked Shirt – Sky Blue']
+FAILED tests/functional/test_ts2_search_filter.py::TestTS2SearchFilter::test_tc2_3_no_match_message - AssertionError: no 'no results' message (text: '')
+FAILED tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_3_quantity_zero_rejected - AssertionError: quantity 0 was accepted (modal: '\ue876\nAdded!\nYour product has been added to cart.\nView Cart\nContinue Shopp...
+FAILED tests/functional/test_ts3_cart.py::TestTS3Cart::test_tc3_4_negative_quantity_rejected - AssertionError: cart shows invalid rows: [CartRow(product_id=1, name='Blue Top', price=500, quantity=-3, total=-1500)]
+FAILED tests/functional/test_ts4_checkout.py::TestTS4Checkout::test_tc4_2_guest_cannot_open_checkout - AssertionError: guest sees the checkout page at /checkout with 'Place Order'
+FAILED tests/functional/test_ts5_order_confirmation.py::TestTS5OrderConfirmation::test_tc5_4_no_confirmation_without_order - AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 without an order
+6 failed, 19 passed in 370.08s (0:06:10)
+
+==============================================================================
+ [4/4] Functional results and page-load timing
+==============================================================================
+
+  TS1 Login and account
+  PASS TC1.1  register new user                                      16.70 s
+  PASS TC1.2  valid login                                            11.79 s
+  PASS TC1.3  wrong password rejected                                 9.08 s
+  PASS TC1.4  duplicate email rejected                                8.74 s
+  PASS TC1.5  logout ends session                                    14.69 s
+
+  TS2 Product search and filter
+  PASS TC2.1  search jeans                                           11.54 s
+  FAIL TC2.2  search top                                              8.81 s
+         -> AssertionError: 2 of 14 names lack 'top': ['Little Girls Mr. Panda ...
+  FAIL TC2.3  no match message                                       10.86 s
+         -> AssertionError: no 'no results' message (text: '')
+  PASS TC2.4  category women dress                                   12.80 s
+  PASS TC2.5  brand polo                                             32.09 s
+
+  TS3 Cart
+  PASS TC3.1  add one item                                            8.37 s
+  PASS TC3.2  add same item twice                                     9.12 s
+  FAIL TC3.3  quantity zero rejected                                  8.23 s
+         -> AssertionError: quantity 0 was accepted (modal: '\nAdded!\nYo...
+  FAIL TC3.4  negative quantity rejected                              8.48 s
+         -> AssertionError: cart shows invalid rows: [CartRow(product_id=1, nam...
+  PASS TC3.5  remove item                                             8.39 s
+
+  TS4 Checkout
+  PASS TC4.1  guest checkout asks to log in                           7.05 s
+  FAIL TC4.2  guest cannot open checkout                              9.46 s
+         -> AssertionError: guest sees the checkout page at /checkout with 'Pla...
+  PASS TC4.3  delivery address is users                              17.35 s
+  PASS TC4.4  order totals add up                                    19.16 s
+  PASS TC4.5  payment requires card                                  23.93 s
+
+  TS5 Order confirmation
+  PASS TC5.1  order confirmed                                        21.14 s
+  PASS TC5.2  invoice download                                       31.21 s
+  PASS TC5.3  cart empty after order                                 22.79 s
+  FAIL TC5.4  no confirmation without order                           5.54 s
+         -> AssertionError: guest sees 'ORDER PLACED!' at /payment_done/0 witho...
+  PASS TC5.5  continue still logged in                               28.92 s
+
+  Scenario                          Tests   Pass   Fail   Skip       Time
+------------------------------------------------------------------------------
+  TS1 Login and account                  5      5      0      0     61.0 s
+  TS2 Product search and filter          5      3      2      0     76.1 s
+  TS3 Cart                               5      3      2      0     42.6 s
+  TS4 Checkout                           5      4      1      0     76.9 s
+  TS5 Order confirmation                 5      4      1      0    109.6 s
+------------------------------------------------------------------------------
+  Functional: 25 executed | 19 passed | 6 failed | 0 skipped | 366.2 s
+
+  Page-load timing (median per TC, last run of each day)
+------------------------------------------------------------------------------
+| TC | Runs | TTFB ms | DOM ready ms | Load ms | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| TC1.1 | 3 | 1252 (needs improvement) | 1305 (good) | 1307 (good) | needs improvement |
+| TC1.2 | 2 | 1542 (needs improvement) | 1782 (good) | 4250 (needs improvement) | needs improvement |
+| TC1.3 | 3 | 438 (good) | 475 (good) | 476 (good) | good |
+| TC1.4 | 3 | 452 (good) | 547 (good) | 548 (good) | good |
+| TC1.5 | 2 | 708 (good) | 778 (good) | 782 (good) | good |
+| TC2.1 | 3 | 385 (good) | 570 (good) | 1198 (good) | good |
+| TC2.2 | 3 | 466 (good) | 543 (good) | 1387 (good) | good |
+| TC2.3 | 2 | 292 (good) | 374 (good) | 378 (good) | good |
+| TC2.4 | 3 | 616 (good) | 671 (good) | 1209 (good) | good |
+| TC2.5 | 3 | 419 (good) | 598 (good) | 1217 (good) | good |
+| TC3.1 | 3 | 371 (good) | 551 (good) | 819 (good) | good |
+| TC3.2 | 2 | 301 (good) | 449 (good) | 688 (good) | good |
+| TC3.4 | 3 | 375 (good) | 476 (good) | 758 (good) | good |
+| TC4.2 | 3 | 300 (good) | 1358 (good) | 1360 (good) | good |
+| TC4.3 | 3 | 368 (good) | 528 (good) | 740 (good) | good |
+| TC4.4 | 2 | 310 (good) | 446 (good) | 676 (good) | good |
+| TC4.5 | 3 | 309 (good) | 433 (good) | 437 (good) | good |
+| TC5.1 | 3 | 2453 (poor) | 2496 (needs improvement) | 2498 (good) | poor |
+| TC5.3 | 3 | 335 (good) | 446 (good) | 449 (good) | good |
+| TC5.4 | 3 | 1043 (needs improvement) | 1467 (good) | 1772 (good) | needs improvement |
+| TC5.5 | 3 | 543 (good) | 615 (good) | 5447 (needs improvement) | needs improvement |
+
+saved C:\Users\DELL\Desktop\ecommerce-test-automation\reports\timing_report.md
+
+==============================================================================
+ Summary
+==============================================================================
+                  Tests   Pass   Fail   Skip
+  Unit               37     37      0      0
+  Functional         25     19      6      0
+  Functional failures: 6 of 25 TCs (24%); 6 of 25 with a verdict (24%)
+  A failure is a site defect; an unavailable site (5xx, no load, no answer) is a skip.
+  Total time: 06:59
+  Reports: reports/functional.html | reports/junit.xml | reports/unit-junit.xml | reports/timing.csv
