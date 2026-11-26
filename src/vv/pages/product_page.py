@@ -10,6 +10,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from vv.pages.base_page import BasePage, Locator, parse_price
 from vv.utils.driver_factory import wait
+from vv.utils.guard import skip_if_server_error, skip_if_unanswered, watch_requests
 
 
 class ProductPage(BasePage):
@@ -54,13 +55,31 @@ class ProductPage(BasePage):
         self.type_into(self.QUANTITY, value)
 
     def add_to_cart(self) -> str:
-        """Click "Add to cart" (AJAX) and return the modal's text once it shows."""
-        self.clickable(self.ADD_TO_CART).click()
-        return self.find(self.MODAL_TEXT).text.strip()
+        """Click "Add to cart" (AJAX) and return the modal's text once it shows.
+
+        The site's cart.js shows the modal only when ``/add_to_cart/<id>`` succeeds. If no modal
+        shows and that call got no answer or a 5xx, the test is skipped; if the site did answer,
+        the timeout stands as a failure.
+        """
+        button = self.clickable(self.ADD_TO_CART)
+        watch_requests(self.driver)
+        button.click()
+        try:
+            return self.find(self.MODAL_TEXT).text.strip()
+        except TimeoutException:
+            skip_if_unanswered(self.driver, "/add_to_cart/")
+            raise
 
     def try_add_to_cart(self, timeout_s: float = 5.0) -> str | None:
-        """Click "Add to cart"; the modal's text, or None when no modal shows in time."""
-        self.clickable(self.ADD_TO_CART).click()
+        """Click "Add to cart"; the modal's text, or None when no modal shows in time.
+
+        For invalid input, where no modal is the wanted result. A missing modal counts as a
+        rejection only when the site did not answer ``/add_to_cart/`` with a 5xx; a 5xx is a
+        skip, so an unavailable site can never pass a negative test.
+        """
+        button = self.clickable(self.ADD_TO_CART)
+        watch_requests(self.driver)
+        button.click()
         try:
             return (
                 wait(self.driver, timeout_s)
@@ -68,6 +87,7 @@ class ProductPage(BasePage):
                 .text.strip()
             )
         except TimeoutException:
+            skip_if_server_error(self.driver, "/add_to_cart/")
             return None
 
     def continue_shopping(self) -> None:

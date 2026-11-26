@@ -13,7 +13,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from vv import config
 from vv.utils.driver_factory import wait
-from vv.utils.guard import guard
+from vv.utils.guard import guard, skip_page_load_timeout
 
 Locator = tuple[str, str]
 
@@ -27,6 +27,11 @@ def parse_price(text: str) -> int:
     if match is None:
         raise ValueError(f"no price in {text!r}")
     return int(match.group())
+
+
+def _waited(locator: Locator, state: str) -> str:
+    """Timeout message, e.g. "'#cartModal .modal-content' not visible after 10 s"."""
+    return f"{locator[1]!r} not {state} after {config.EXPLICIT_WAIT_S:.0f} s"
 
 
 class BasePage:
@@ -49,7 +54,11 @@ class BasePage:
 
     def open(self: P, path: str | None = None) -> P:
         """Load ``path`` (default ``PATH``) and skip the test if the site is unavailable."""
-        self.driver.get(f"{config.BASE_URL}{path if path is not None else self.PATH}")
+        url = f"{config.BASE_URL}{path if path is not None else self.PATH}"
+        try:
+            self.driver.get(url)
+        except TimeoutException as exc:  # page-load timeout or Chrome's renderer timeout
+            skip_page_load_timeout(url, exc)
         self.guard()
         return self
 
@@ -80,7 +89,9 @@ class BasePage:
     def find(self, locator: Locator) -> WebElement:
         """Wait until the element is visible; a timeout on an error page becomes a skip."""
         try:
-            return wait(self.driver).until(EC.visibility_of_element_located(locator))
+            return wait(self.driver).until(
+                EC.visibility_of_element_located(locator), _waited(locator, "visible")
+            )
         except TimeoutException:
             self.guard()
             raise
@@ -95,13 +106,17 @@ class BasePage:
 
     def clickable(self, locator: Locator) -> WebElement:
         try:
-            return wait(self.driver).until(EC.element_to_be_clickable(locator))
+            return wait(self.driver).until(
+                EC.element_to_be_clickable(locator), _waited(locator, "clickable")
+            )
         except TimeoutException:
             self.guard()
             raise
 
     def wait_invisible(self, locator: Locator) -> None:
-        wait(self.driver).until(EC.invisibility_of_element_located(locator))
+        wait(self.driver).until(
+            EC.invisibility_of_element_located(locator), _waited(locator, "hidden")
+        )
 
     def is_present(self, locator: Locator) -> bool:
         """True when the element exists now; never waits."""

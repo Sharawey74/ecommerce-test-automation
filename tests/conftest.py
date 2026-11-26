@@ -13,12 +13,23 @@ os.environ.pop("SSLKEYLOGFILE", None)
 import pytest
 from selenium.webdriver.remote.webdriver import WebDriver
 
+from vv.utils import live_report
 from vv.utils.driver_factory import make_driver
 from vv.utils.log import setup_logging
 
 
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--live",
+        action="store_true",
+        help="one PASS/FAIL/SKIP line per test instead of dots (use with -q)",
+    )
+
+
 def pytest_configure(config: pytest.Config) -> None:
     setup_logging()
+    if config.getoption("live"):
+        live_report.register(config)
 
 
 @pytest.fixture
