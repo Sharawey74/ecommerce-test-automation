@@ -1,0 +1,3 @@
+# Saved test reports (pytest-html, k6 and JMeter dashboards) are generated output, not source code.
+# Marking them keeps them in the repository but out of GitHub's language statistics.
+evidence/** linguist-generated=true
