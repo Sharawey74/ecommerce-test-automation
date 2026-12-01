@@ -4,7 +4,7 @@ V&V course project. Selenium 4 + pytest functional tests on **Automation Exercis
 login, search/filter, cart, checkout, order confirmation, per the course brief) and
 JMeter load / login-load / stress tests on **Grafana QuickPizza** (quickpizza.grafana.com), a public app Grafana
 provides for small-scale performance testing.
-The deliverable is a PDF report in the sample's structure with the source code attached.
+The deliverable is a PDF report in the sample's structure; the source code is this GitHub repository (no zip).
 
 ## Read first
 
