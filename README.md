@@ -1,109 +1,100 @@
-# E-commerce test automation
+# E-commerce Test Automation
 
-Software verification and validation course project.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-4-43B02A?logo=selenium&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-8-0A9EDC?logo=pytest&logoColor=white)
+![JMeter](https://img.shields.io/badge/JMeter-5.6.3-D22128?logo=apachejmeter&logoColor=white)
+![k6](https://img.shields.io/badge/k6-load%20testing-7D64FF?logo=k6&logoColor=white)
 
-## Overview
+End-to-end test automation for an e-commerce web application, covering **functional UI testing**, **page-load performance**, and **load and stress testing**.
 
-The course brief asks for Selenium WebDriver with Java on a sample e-commerce site. This project uses Selenium 4 with Python and pytest, and Automation Exercise instead of Amazon; the course TA confirmed both changes.
+- **Functional:** 25 test cases across 5 user journeys on [Automation Exercise](https://automationexercise.com), built with Selenium 4, pytest and the Page Object Model. Each test traces to one of 20 requirements.
+- **Page-load performance:** Navigation Timing metrics (TTFB, DOM ready, load) captured inside every functional test and summarised per test case.
+- **Load and stress:** Apache JMeter and k6 against [Grafana QuickPizza](https://quickpizza.grafana.com), scaling to 200 users (JMeter) and 500 virtual users (k6) with pass/fail thresholds on p95 latency and error rate.
 
-- **Functional tests:** 5 scenarios × 5 test cases on [Automation Exercise](https://automationexercise.com), a shop published for automation practice: login, search and filter, cart, checkout, order confirmation. Selenium 4 + pytest, one browser, one test at a time.
-- **Page load per test case:** read from the browser's Navigation Timing inside the same tests and written to `reports/timing.csv`. Recorded, never asserted.
-- **Load and stress tests:** Apache JMeter on [Grafana QuickPizza](https://quickpizza.grafana.com), a public demo app Grafana provides for small-scale performance testing. Stress test steps up to 200 users, capped at 100 requests/second.
+## Test coverage
 
-## How the framework works
-
-| Brief item | Here |
+| Suite | Scenarios |
 | --- | --- |
-| Pages (POM) | `src/vv/pages/`: one class per page, locators and actions only, no assertions |
-| Tests | `tests/functional/test_ts<n>_*.py`: one class per scenario, one test per TC, `@pytest.mark.req("REQ-xx")` |
-| Utils, WebDriverManager | `src/vv/utils/driver_factory.py`: Chrome through Selenium Manager (built into Selenium 4) |
-| Setup / teardown | pytest fixtures with `yield`: `driver` (browser per test), `user` (account created through the site's API, deleted after), `logged_in` |
-| Waits | Explicit waits only (`WebDriverWait`); implicit wait is 0 |
-| Site down | `guard` turns an HTTP 5xx or blank page into a **skip**, never a failure |
-| Logging | `reports/run.log` |
-| Reports | `reports/functional.html` (pytest-html), `reports/junit.xml` (JUnit XML), screenshot of every failure in `reports/screenshots/` |
+| TS1 · Account | Register, valid login, wrong password, duplicate email, logout |
+| TS2 · Search & filter | Keyword search, no-match message, category and brand filters |
+| TS3 · Cart | Add item, add twice, zero and negative quantity, remove item |
+| TS4 · Checkout | Guest access, delivery address, order totals, payment validation |
+| TS5 · Order confirmation | Confirmation, invoice download, cart cleared, direct-URL access, session kept |
 
-Test accounts use `vv-<uuid>@example.com` and a generated password; payment uses an invented test card from `src/vv/config.py`. No real personal data.
+The suite surfaces **6 genuine defects** in the application under test (19 pass, 6 fail), each captured with an automatic failure screenshot.
 
-## Setup
+## Framework highlights
 
-Needs Python 3.10+, Google Chrome, Java 21 and JMeter 5.6.3 on `PATH`. Packages install into the system Python; there is no virtual environment.
+- **Page Object Model:** one class per page in `src/vv/pages`, locators and actions only; assertions live in the tests.
+- **Isolated, repeatable tests:** each test creates its own account through the site's API and deletes it afterwards. No shared state, no ordering, no `sleep`.
+- **Explicit waits only:** `WebDriverWait` throughout, implicit wait disabled.
+- **Resilient to outages:** an HTTP 5xx or blank page marks the test *skipped*, not failed, so reports show only real defects.
+- **Reporting:** pytest-html report, JUnit XML, failure screenshots, run log and a page-load timing CSV.
+- **Performance gates:** `check_jtl.py` checks p95 latency and error rate per sampler and per load step, and exits non-zero on a breach.
+- **Responsible load:** think time, a 100 req/s cap and an abort rule on every plan. The k6 scripts refuse to run against public targets without written approval.
+- **Code quality:** Ruff linting and formatting, strict mypy, and unit tests for the framework itself.
+
+## Tech stack
+
+Python · Selenium 4 · pytest · pytest-html · Requests · Apache JMeter · k6 · Playwright · Ruff · mypy · PowerShell
+
+## Getting started
+
+**Requirements:** Python 3.10+, Google Chrome, Java 21 and JMeter 5.6.3 (for load tests), k6 (optional).
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 ```
 
-## Run
-
-Framework self-tests (local pages only, no site traffic):
+Run the framework self-tests (no network traffic):
 
 ```powershell
 python -m pytest tests/unit
 ```
 
-Full functional run (unit tests, then the 25 TCs one at a time, then a pass / fail / skip checklist and the page-load medians). Never run it in parallel or CI: the site answers bursts with HTTP 503. Add `-Headless` to hide the browser.
+Run the full functional suite, with result tables and timing summary (add `-Headless` to hide the browser):
 
 ```powershell
 .\scripts\run.ps1
 ```
 
-The same suite with pytest directly:
-
-```powershell
-python -m pytest tests/functional -m functional --html=reports/functional.html --self-contained-html --junitxml=reports/junit.xml
-```
-
-One test case, e.g. the TC1.2 smoke test:
+Run one test case:
 
 ```powershell
 python -m pytest tests/functional -m functional -k tc1_2
 ```
 
-Load tests from the terminal (plans: `smoke`, `pageload`, `login-load`, `stress`), then the p95 / error-rate verdict (exit 1 on a breach; `--by-step` for the stress steps):
+Run a load test and check its thresholds (plans: `smoke`, `pageload`, `login-load`, `stress`):
 
 ```powershell
 jmeter -n -t jmeter/stress.jmx -l reports/stress.jtl -e -o reports/stress-html
-```
-
-```powershell
 python scripts/check_jtl.py reports/stress.jtl --by-step
 ```
 
-The plans are generated by `python scripts/build_jmx.py`; edit that script, not the `.jmx` files. In PowerShell pass property overrides with `-q <file>.properties`, because `-J` values containing dots are split by `cmd`.
+> Functional tests run one at a time against a live public site. Don't run them in parallel or in CI.
 
-Terminal figures for the PDF report (Figures 27-32, rendered with Playwright from real command output or saved console logs; no site traffic):
+See [`k6/README.md`](k6/README.md) for the k6 scripts.
 
-```powershell
-python scripts/capture_terminal.py
-```
+## Results
 
-Lint and type check:
-
-```powershell
-python -m ruff check . ; python -m ruff format --check . ; python -m mypy src tests scripts
-```
-
-## Layout
-
-| Path | Contents |
+| Test | Result |
 | --- | --- |
-| `src/vv/config.py` | Base URL, timeouts, page-load thresholds, test card |
-| `src/vv/pages` | Pages: page objects (POM) |
-| `src/vv/utils` | Utils: driver factory, guard, page timer, timing CSV, logging, test-account API |
-| `tests/functional` | Tests: the 25 test cases, one class per scenario |
-| `tests/unit` | Framework self-tests (no site traffic) |
-| `jmeter/` | JMeter plans (generated) and `data/users.csv` (QuickPizza's public seeded user) |
-| `k6/` | k6 load and stress scripts for 500 users (QuickPizza, eBay); refuse to run without the owner's written approval (see `k6/README.md`) |
-| `scripts/` | `run.ps1` (full functional run), `k6.ps1` (k6 runner), `timing_report.py`, `build_jmx.py`, `check_jtl.py`, `capture_terminal.py` (report's terminal figures) |
-| `evidence/` | Final reports, screenshots, timings and JMeter results (index in `evidence/README.md`) |
-| `CLAUDE.md` | Working instructions for this repository |
+| Functional (25 TCs) | 19 passed · 6 failed (real defects) |
+| JMeter stress (10 → 200 users, 18.6k requests) | **PASS** · p95 679 ms · 0.2 % errors |
+| k6 stress (up to 500 VUs, 71.5k requests) | **PASS** · p95 517 ms · 0 % errors · 100 % checks |
 
-## Screenshots
+Reports, dashboards and screenshots are in [`evidence/`](evidence/README.md).
 
-| What | File |
-| --- | --- |
-| pytest-html report of a full run | `evidence/report-shots/functional-report.png` |
-| A failed test (screenshot taken by the suite) | `evidence/functional/run-1-2026-11-21/screenshots/` |
-| JMeter HTML dashboards | `evidence/report-shots/*-dashboard.png` |
-| JMeter GUI: plans, Aggregate Reports, stress graph | `evidence/jmeter/screenshots/` |
-| Terminal output: unit tests, run 3, JMeter and k6 stress | `evidence/report-shots/terminal-*.png` |
+## Project structure
+
+```
+src/vv/pages/       Page objects
+src/vv/utils/       Driver factory, outage guard, page timer, logging, account API
+tests/functional/   25 functional test cases (TS1–TS5)
+tests/unit/         Framework self-tests
+jmeter/             JMeter test plans and data (generated by scripts/build_jmx.py)
+k6/                 k6 load and stress scripts with approval gate
+scripts/            Run, threshold-check and reporting scripts
+evidence/           Saved reports, dashboards and screenshots
+```
