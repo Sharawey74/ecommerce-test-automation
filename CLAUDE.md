@@ -1,17 +1,17 @@
 # CLAUDE.md
 
-V&V course project. Selenium 4 + pytest functional tests on **Automation Exercise** (automationexercise.com, 25 TCs:
-login, search/filter, cart, checkout, order confirmation, per the course brief) and
+E-commerce test automation project. Selenium 4 + pytest functional tests on **Automation Exercise** (automationexercise.com, 25 TCs:
+login, search/filter, cart, checkout, order confirmation) and
 JMeter load / login-load / stress tests on **Grafana QuickPizza** (quickpizza.grafana.com), a public app Grafana
 provides for small-scale performance testing.
-The deliverable is a PDF report in the sample's structure; the source code is this GitHub repository (no zip).
+Results are written up in a PDF report; the source code is this GitHub repository.
 
 ## Read first
 
 | Need | File |
 | --- | --- |
-| **Final scope**: brief map, 20 REQs, 25 TCs, JMeter tests | [docs/test-cases.md](docs/test-cases.md) |
-| Original plan and reasoning | [docs/test-plan.md](docs/test-plan.md) (as submitted, do not edit) |
+| **Final scope**: requirement map, 20 REQs, 25 TCs, JMeter tests | [docs/test-cases.md](docs/test-cases.md) |
+| Original plan and reasoning | [docs/test-plan.md](docs/test-plan.md) (original version, do not edit) |
 | Corrections to that plan | [docs/test-plan-review.md](docs/test-plan-review.md) |
 | What to build next: phases, checklists, done criteria | [PLAN.md](PLAN.md) |
 | Rules for code, tests, site conduct, Git | [docs/rules.md](docs/rules.md) |
@@ -38,7 +38,7 @@ python scripts/check_jtl.py reports/<plan>.jtl    # p95 + error-rate verdict; --
 
 ## Layout
 
-Brief layout: `src/vv/pages` Pages (POM) · `src/vv/utils` Utils (driver, waits, timing, logging, account API) ·
+Layout: `src/vv/pages` Pages (POM) · `src/vv/utils` Utils (driver, waits, timing, logging, account API) ·
 `tests/functional` Tests, the 25 TCs (`test_ts1_login.py` … `test_ts5_order_confirmation.py`) · `tests/unit` self-tests · `jmeter/` `.jmx` plans and CSV data ·
 `scripts/` run and check scripts · `reports/` generated, ignored · `evidence/` final runs, committed.
 
