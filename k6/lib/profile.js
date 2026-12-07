@@ -43,7 +43,7 @@ export function options(stages) {
     rps: MAX_RPS,
     thresholds: thresholds(true),
     // be identifiable to the site owner
-    userAgent: `vv-course-loadtest/1.0 (${__ENV.APPROVAL_REF || 'local'})`,
+    userAgent: `vv-loadtest/1.0 (${__ENV.APPROVAL_REF || 'local'})`,
   };
 }
 

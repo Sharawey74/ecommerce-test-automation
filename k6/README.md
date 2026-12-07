@@ -26,7 +26,7 @@ Flows (`lib/flows.js`):
 | Request-rate cap | `MAX_RPS=100` requests/second for the whole test (k6 `rps`) | `lib/profile.js` |
 | Think time | 1–3 s random between requests | `lib/profile.js` |
 | Abort rule | stop if > 10 % of requests fail (evaluated after 30 s) | `lib/profile.js` |
-| Identification | User-Agent `vv-course-loadtest/1.0 (<approval ref>)` | `lib/profile.js` |
+| Identification | User-Agent `vv-loadtest/1.0 (<approval ref>)` | `lib/profile.js` |
 
 With 1–3 s think time, 500 users would try ~250 req/s; the 100 req/s cap holds them back. Raise
 `MAX_RPS` only to the figure the owner approved.

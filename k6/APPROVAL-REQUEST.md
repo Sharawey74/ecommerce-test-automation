@@ -5,14 +5,14 @@ Send one per site. Fill in the `[[…]]` fields. Keep the reply: its reference g
 **To:** [[QuickPizza: Grafana Labs, via github.com/grafana/quickpizza issues or Grafana support]]
 [[eBay: eBay Developers Program support / security team]]
 
-**Subject:** Request for permission: small university load test on [[site]]
+**Subject:** Request for permission: small-scale load test on [[site]]
 
 ---
 
 Hello,
 
-We are students of [[course name]] at [[university]], doing a Software Verification & Validation
-project. We would like your written permission to run one load test and one stress test against
+I am running a software verification and validation project on an e-commerce test-automation
+framework. I would like your written permission to run one load test and one stress test against
 [[site URL]] with the open-source tool k6.
 
 | | Load test | Stress test |
@@ -24,14 +24,14 @@ project. We would like your written permission to run one load test and one stre
 | Not done | no login, no purchases, no bids, no form posts besides the above; no scraping or data storage | same |
 | Pauses | 1–3 seconds between requests per user | same |
 | Automatic stop | the test stops itself if more than 10 % of requests fail | same |
-| Source | one computer, IP address [[your public IP]], User-Agent `vv-course-loadtest/1.0 (<your reference>)` | same |
+| Source | one computer, IP address [[your public IP]], User-Agent `vv-loadtest/1.0 (<your reference>)` | same |
 | Proposed time | [[date]], [[time window with time zone]], or any window you prefer | same |
 
-We will send you the results if you wish, and we will stop immediately if you ask us to.
+I will send you the results if you wish, and will stop immediately if you ask me to.
 Contact during the test: [[name, e-mail, phone]].
 
 Could you confirm whether this is allowed, and if so the date, time window, maximum number of users
-and maximum request rate we should keep to?
+and maximum request rate I should keep to?
 
 Thank you,
-[[names]]
+[[name]]
